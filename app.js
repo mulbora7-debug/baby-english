@@ -48,6 +48,36 @@ const stories = {
       scene("용기 있는 선택","💛","The mermaid chooses kindness and keeps her own voice.","인어공주는 친절을 선택하고 자신의 목소리를 지켜요.","voice","목소리","🎤","Can you sing?","I can sing!",[["voice","목소리","🎤"],["shoe","신발","👟"],["soup","수프","🥣"]]),
       scene("두 세상의 친구들","🌈","Friends from the sea and land celebrate together.","바다와 육지의 친구들이 모두 함께 축하해요.","friend","친구","🫶","Shall we be friends?","Let's be friends!",[["friend","친구","🫶"],["queen","왕비","👑"],["mirror","거울","🪞"]])
     ]
+  },
+  sleepingBeauty: {
+    title: "잠자는 숲속의 공주", emoji: "🌹", theme: "forest", tagline: "잠든 성을 깨운 장미 한 송이",
+    scenes: [
+      scene("아기 공주의 잔치","🏰","A baby princess is born. The castle bells ring!","아기 공주가 태어났어요. 성에서 종이 울려요!","castle","성","🏰","Where is the baby?","In the castle!",[["tent","텐트","⛺"],["castle","성","🏰"],["boat","배","⛵"]]),
+      scene("잠드는 마법","🪄","A fairy casts a spell. One little prick will put the princess to sleep.","요정이 마법을 걸어요. 공주가 손을 콕 찔리면 잠이 든대요.","fairy","요정","🧚","Who casts the spell?","A fairy!",[["cat","고양이","🐱"],["rabbit","토끼","🐰"],["fairy","요정","🧚"]]),
+      scene("요정의 약속","🌹","A kind fairy says, “A rose will wake her up!”","다정한 요정이 말해요. “장미 한 송이가 공주를 깨워 줄 거예요!”","rose","장미","🌹","What will wake her up?","A rose!",[["rose","장미","🌹"],["tree","나무","🌳"],["leaf","나뭇잎","🍃"]]),
+      scene("탑 위의 물레","🧶","The princess grows up. In a tower, she finds a spinning wheel.","공주가 자라서 탑 위에 올라가 보니 실을 잣는 물레가 있어요.","tower","탑","🗼","Where is the wheel?","In the tower!",[["house","집","🏠"],["tower","탑","🗼"],["bridge","다리","🌉"]]),
+      scene("손끝에 콕","😴","Ouch! She pricks her finger. She falls asleep.","아야! 공주가 손가락을 콕 찔려요. 스르르 잠이 들어요.","finger","손가락","☝️","What hurts?","My finger!",[["ear","귀","👂"],["foot","발","🦶"],["finger","손가락","☝️"]]),
+      scene("고요한 숲","🌳","Everyone falls asleep. Trees grow all around the castle.","모두 잠이 들어요. 성 둘레에 나무들이 쑥쑥 자라요.","tree","나무","🌳","What grows here?","A tree!",[["tree","나무","🌳"],["clock","시계","🕰️"],["chair","의자","🪑"]]),
+      scene("백 년 뒤의 새","🐦","A hundred years pass. A little bird leads a prince into the forest.","백 년이 흘렀어요. 작은 새가 왕자를 숲으로 이끌어요.","bird","새","🐦","Who leads the way?","A little bird!",[["bee","벌","🐝"],["bird","새","🐦"],["frog","개구리","🐸"]]),
+      scene("장미가 핀 길","🌹","Red roses bloom. The prince takes one to the princess.","빨간 장미가 활짝 피어요. 왕자가 한 송이를 공주에게 가져가요.","red","빨간색","🔴","What color is the rose?","It is red!",[["blue","파란색","🔵"],["yellow","노란색","🟡"],["red","빨간색","🔴"]]),
+      scene("간질간질 꽃잎","👃","A petal tickles her nose. Achoo! She wakes up!","꽃잎이 공주의 코를 간질여요. 에취! 공주가 눈을 떠요!","nose","코","👃","What tickles?","My nose!",[["nose","코","👃"],["eye","눈","👁️"],["hand","손","✋"]]),
+      scene("다시 울리는 종","🔔","The princess rings the bell. Everyone wakes up and cheers!","공주가 종을 울려요. 모두 잠에서 깨어나 환호해요!","bell","종","🔔","Can you ring the bell?","Ding, dong!",[["drum","북","🥁"],["bell","종","🔔"],["piano","피아노","🎹"]])
+    ]
+  },
+  ballerina: {
+    title: "발레리나 공주", emoji: "🩰", theme: "peach", tagline: "톡톡, 빗방울에 맞춰 추는 발레",
+    scenes: [
+      scene("분홍 발레화","🩰","Princess Lily puts on her pink ballet shoes.","릴리 공주가 분홍 발레화를 신어요.","shoes","신발","🩰","What do you put on?","My shoes!",[["hat","모자","👒"],["gloves","장갑","🧤"],["shoes","신발","🩰"]]),
+      scene("정원의 첫 공연","🌷","Today is her first ballet show in the garden.","오늘은 공주가 정원에서 처음으로 발레 공연을 하는 날이에요.","garden","정원","🏡","Where is the show?","In the garden!",[["garden","정원","🏡"],["beach","해변","🏖️"],["mountain","산","⛰️"]]),
+      scene("백조처럼 사뿐","🦢","Lily spreads her arms like a swan.","릴리가 백조처럼 두 팔을 활짝 펼쳐요.","swan","백조","🦢","Can you be a swan?","I am a swan!",[["duck","오리","🦆"],["swan","백조","🦢"],["owl","부엉이","🦉"]]),
+      scene("음악이 멈췄어요","🌧️","Oh no! Here comes the rain. The music stops.","앗, 비가 내려요! 음악이 멈춰요.","rain","비","🌧️","What do you hear?","I hear rain!",[["rain","비","🌧️"],["wind","바람","🌬️"],["thunder","천둥","⛈️"]]),
+      scene("우산 위의 소리","☂️","Tap, tap, tap! Rain taps on a big umbrella.","톡, 톡, 톡! 빗방울이 커다란 우산을 두드려요.","umbrella","우산","☂️","What goes tap, tap?","My umbrella!",[["bag","가방","🎒"],["ball","공","⚽"],["umbrella","우산","☂️"]]),
+      scene("발끝으로 톡톡","👣","Under the porch roof, Lily taps her feet. Tap, tap, tap!","지붕 아래로 간 릴리가 발끝으로 톡, 톡, 톡!","feet","두 발","👣","Can you tap your feet?","Tap, tap, tap!",[["hands","두 손","👐"],["feet","두 발","👣"],["eyes","두 눈","👀"]]),
+      scene("짝짝짝 손뼉","👏","Her friends clap along. Clap, clap, clap!","친구들이 박자에 맞춰 손뼉을 쳐요. 짝, 짝, 짝!","clap","손뼉 치다","👏","Can you clap?","I can clap!",[["wave","손 흔들다","👋"],["sing","노래하다","🎤"],["clap","손뼉 치다","👏"]]),
+      scene("빙그르르","💃","Lily spins to the sound of the rain. Round and round!","릴리가 빗소리에 맞춰 돌아요. 빙글빙글!","spin","빙글 돌다","🌀","Can you spin?","Round and round!",[["spin","빙글 돌다","🌀"],["sleep","자다","😴"],["run","달리다","🏃"]]),
+      scene("무지개 아래 인사","🌈","The rain stops. Lily takes a bow under a rainbow.","비가 그쳐요. 릴리가 무지개 아래에서 허리를 숙여 인사해요.","rainbow","무지개","🌈","What do you see?","A rainbow!",[["moon","달","🌙"],["rainbow","무지개","🌈"],["star","별","⭐"]]),
+      scene("한 번 더 다 같이","🩰","“Again!” her friends cheer. Now they all dance together.","“한 번 더!” 친구들이 외쳐요. 이번에는 모두 함께 춤을 춰요.","dance","춤추다","💃","Will you dance with me?","Let's dance!",[["swim","수영하다","🏊"],["read","읽다","📖"],["dance","춤추다","💃"]])
+    ]
   }
 };
 
@@ -87,6 +117,7 @@ function progressFor(key){ return Math.min(saved[key]||0, stories[key].scenes.le
 
 function render(){
   stopSpeech();
+  window.scrollTo(0,0);
   document.body.dataset.view=state.view;
   if(state.view==="home") return renderHome();
   if(state.view==="library") return renderLibrary();
@@ -150,6 +181,7 @@ function bindSceneActions(item){
   screen.querySelector("[data-chant]")?.addEventListener("click",()=>speak(`${item.word[0].toUpperCase()}, ${item.word[0].toUpperCase()}, ${item.word}!`,"en-US",.62));
   screen.querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{
     const choice=item.choices[+btn.dataset.choice]; speak(choice.en,"en-US",.66);
+    if ("speechSynthesis" in window) speechSynthesis.speak(utter(choice.ko,"ko-KR",.82));
     screen.querySelectorAll(".picture-choice").forEach(x=>x.classList.remove("wrong"));
     if(choice.en===item.word){btn.classList.add("correct");state.solved=true;saveProgress(state.storyKey,state.sceneIndex+1);screen.querySelector("[data-feedback]").textContent="🎉 맞았어요! 반짝이는 별을 받았어요! ⭐";screen.querySelector("[data-next]").disabled=false;}else{btn.classList.add("wrong");screen.querySelector("[data-feedback]").textContent="괜찮아요! 다른 그림도 눌러볼까요?";}
   });
