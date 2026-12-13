@@ -6,11 +6,16 @@
   <meta name="theme-color" content="#ec4899">
   <title>Baby English</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="learning.css">
 </head>
 <body>
   <main class="app-shell">
     <div id="screen" class="screen" aria-live="polite"></div>
   </main>
+  <dialog id="voices" aria-label="목소리와 속도"></dialog>
+  <div role="status" data-audio-status></div>
+  <script src="audio-index.js"></script>
+  <script src="voice.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
