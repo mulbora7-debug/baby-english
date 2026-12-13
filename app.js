@@ -34,24 +34,24 @@ const stories = {
     ]
   },
   mermaid: {
-    title: "인어공주", emoji: "🧜‍♀️", theme: "ocean", tagline: "바다와 육지를 잇는 우정의 모험",
+    title: "재희 인어공주", emoji: "🧜‍♀️", theme: "ocean", tagline: "바다와 육지를 잇는 우정의 모험",
     scenes: [
-      scene("푸른 바다 궁전","🏰","A little mermaid swims near a coral palace.","작은 인어공주가 산호 궁전 곁을 헤엄쳐요.","swim","헤엄치다","🏊","Can you swim?","I can swim!"),
+      scene("푸른 바다 궁전","🏰","Jaehee, the mermaid princess, swims near a coral palace.","재희 인어공주가 산호 궁전 곁을 헤엄쳐요.","swim","헤엄치다","🏊","Can you swim?","I can swim!"),
       scene("반짝이는 보물","🐚","She collects pretty shells and shiny pearls.","예쁜 조개와 반짝이는 진주를 모아요.","shell","조개","🐚","What is this?","It is a shell!"),
-      scene("커다란 배","🚢","The mermaid looks up and sees a big ship.","인어공주가 위를 보니 커다란 배가 보여요.","ship","배","🚢","What do you see?","I see a ship!"),
-      scene("거센 파도","🌊","Big waves splash, and the mermaid helps a friend.","큰 파도가 철썩이고 인어공주는 친구를 도와줘요.","wave","파도","🌊","Can you help?","I can help!"),
+      scene("커다란 배","🚢","Jaehee looks up and sees a big ship.","재희 인어공주가 위를 보니 커다란 배가 보여요.","ship","배","🚢","What do you see?","I see a ship!"),
+      scene("거센 파도","🌊","Big waves splash, and Jaehee helps a friend.","큰 파도가 철썩이고 재희 인어공주는 친구를 도와줘요.","wave","파도","🌊","Can you help?","I can help!"),
       scene("따뜻한 모래사장","🏖️","She brings her friend safely to the warm shore.","친구를 따뜻한 모래사장으로 안전하게 데려와요.","safe","안전한","🛟","Are you okay?","I am okay!"),
       scene("바다의 마법","✨","Gentle sea magic opens a path to the land.","다정한 바다의 마법이 육지로 가는 길을 열어줘요.","magic","마법","✨","Are you ready?","I am ready!"),
-      scene("첫걸음","👣","The mermaid takes her first steps on the land.","인어공주가 육지에서 첫걸음을 내디뎌요.","walk","걷다","🚶","Can you walk?","I can walk!"),
+      scene("첫걸음","👣","Jaehee takes her first steps on the land.","재희 인어공주가 육지에서 첫걸음을 내디뎌요.","walk","걷다","🚶","Can you walk?","I can walk!"),
       scene("꽃이 핀 정원","🌸","She visits a garden full of colorful flowers.","알록달록한 꽃이 가득한 정원에 가요.","flower","꽃","🌸","What do you see?","I see flowers!"),
-      scene("용기 있는 선택","💛","The mermaid chooses kindness and keeps her own voice.","인어공주는 친절을 선택하고 자신의 목소리를 지켜요.","voice","목소리","🎤","Can you sing?","I can sing!"),
+      scene("용기 있는 선택","💛","Jaehee chooses kindness and keeps her own voice.","재희 인어공주는 친절을 선택하고 자신의 목소리를 지켜요.","voice","목소리","🎤","Can you sing?","I can sing!"),
       scene("두 세상의 친구들","🌈","Friends from the sea and land celebrate together.","바다와 육지의 친구들이 모두 함께 축하해요.","friend","친구","🫶","Shall we be friends?","Let's be friends!")
     ]
   },
   sleepingBeauty: {
-    title: "잠자는 숲속의 공주", emoji: "🌹", theme: "forest", tagline: "잠든 성을 깨운 장미 한 송이",
+    title: "잠자는 숲속의 재희공주", emoji: "🌹", theme: "forest", tagline: "잠든 성을 깨운 장미 한 송이",
     scenes: [
-      scene("성에서 열린 잔치","🏰","The castle bells ring. The princess invites her forest friends to a party.","성에서 종이 울려요. 공주가 숲속 친구들을 잔치에 초대해요.","castle","성","🏰","Where is the party?","In the castle!"),
+      scene("성에서 열린 잔치","🏰","The castle bells ring. Princess Jaehee invites her forest friends to a party.","성에서 종이 울려요. 재희 공주가 숲속 친구들을 잔치에 초대해요.","castle","성","🏰","Where is the party?","In the castle!"),
       scene("잠드는 마법","🪄","A fairy casts a spell. One little prick will put the princess to sleep.","요정이 마법을 걸어요. 공주가 손을 콕 찔리면 잠이 든대요.","fairy","요정","🧚","Who casts the spell?","A fairy!"),
       scene("요정의 약속","🌹","A kind fairy says, “A rose will wake her up!”","다정한 요정이 말해요. “장미 한 송이가 공주를 깨워 줄 거예요!”","rose","장미","🌹","What will wake her up?","A rose!"),
       scene("탑 위의 물레","🧶","One day, the princess finds a spinning wheel in a tower.","어느 날 공주가 탑 위에 올라가 보니 실을 잣는 물레가 있어요.","tower","탑","🗼","Where is the wheel?","In the tower!"),

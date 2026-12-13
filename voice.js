@@ -24,7 +24,7 @@ function readLines(lines){
     if (!id) return unavailable();
     player.onended = next;
     player.onerror = unavailable;
-    player.src = "audio/"+voicePrefs[lang]+"/"+id+".mp3";
+    player.src = "audio/"+voicePrefs[lang]+"/"+id+".mp3?v=2";
     player.playbackRate = voicePrefs.rate;
     player.play().catch(e=>{if(e.name!=="AbortError") unavailable()});
   }
