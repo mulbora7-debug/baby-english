@@ -4,32 +4,32 @@ const scene = (title, emoji, en, ko, word, wordKo, wordEmoji, ask, reply) => ({
 
 const stories = {
   cinderella: {
-    title: "신데렐라", emoji: "👗", theme: "rose", tagline: "친절한 마음과 반짝이는 무도회",
+    title: "재희신데렐라", emoji: "👗", theme: "rose", tagline: "친절한 마음과 반짝이는 무도회",
     scenes: [
-      scene("친절한 신데렐라","🧹","Cinderella is kind. She helps every day.","신데렐라는 친절해요. 매일 즐겁게 도와줘요.","help","돕다","🤝","Can you help?","I can help!"),
+      scene("친절한 재희신데렐라","🧹","Jaehee Cinderella is kind. She helps every day.","재희신데렐라는 친절해요. 매일 즐겁게 도와줘요.","help","돕다","🤝","Can you help?","I can help!"),
       scene("반짝이는 초대장","💌","A shiny invitation arrives for the royal ball.","왕궁 무도회에서 온 반짝이는 초대장이 도착해요.","invitation","초대장","💌","What is this?","It is an invitation!"),
       scene("다정한 요정","🪄","A kind fairy comes with a sparkling wand.","다정한 요정이 반짝이는 지팡이를 들고 와요.","fairy","요정","🧚","Who is she?","She is a fairy!"),
       scene("호박 마차","🎃","The pumpkin turns into a beautiful coach.","호박이 아름다운 마차로 변해요.","coach","마차","🎃","What is it?","It is a coach!"),
-      scene("파란 드레스","👗","Cinderella wears a blue dress and glass shoes.","신데렐라는 파란 드레스와 유리구두를 신어요.","dress","드레스","👗","What color is it?","It is blue!"),
-      scene("즐거운 춤","💃","Music plays, and Cinderella dances at the ball.","음악이 흐르고 신데렐라는 무도회에서 춤을 춰요.","dance","춤추다","💃","Shall we dance?","Let's dance!"),
+      scene("파란 드레스","👗","Jaehee wears a blue dress and glass shoes.","재희신데렐라는 파란 드레스와 유리구두를 신어요.","dress","드레스","👗","What color is it?","It is blue!"),
+      scene("즐거운 춤","💃","Music plays, and Jaehee dances at the ball.","음악이 흐르고 재희신데렐라는 무도회에서 춤을 춰요.","dance","춤추다","💃","Shall we dance?","Let's dance!"),
       scene("열두 시 종소리","🕛","The clock rings twelve. It is time to go.","시계가 열두 번 울려요. 이제 갈 시간이에요.","clock","시계","🕛","What time is it?","It is time to go!"),
-      scene("작은 유리구두","👠","Cinderella runs home and leaves one glass shoe.","신데렐라는 집으로 달리다가 유리구두 한 짝을 남겨요.","shoe","신발","👠","What did she leave?","My shoe!"),
+      scene("작은 유리구두","👠","Jaehee runs home and leaves one glass shoe.","재희신데렐라는 집으로 달리다가 유리구두 한 짝을 남겨요.","shoe","신발","👠","What did she leave?","My shoe!"),
       scene("구두의 주인","🔎","The prince searches everywhere for the shoe's owner.","왕자는 구두의 주인을 찾으러 여기저기 다녀요.","find","찾다","🔎","Is this yours?","Yes, it is mine!"),
       scene("행복한 축하","🏰","The shoe fits. Everyone celebrates together.","유리구두가 꼭 맞아요. 모두 함께 행복하게 축하해요.","happy","행복한","😊","How do you feel?","I am happy!")
     ]
   },
   snowwhite: {
-    title: "백설공주", emoji: "🍎", theme: "berry", tagline: "숲속 친구들과 함께하는 용기 이야기",
+    title: "재희백설공주", emoji: "🍎", theme: "berry", tagline: "숲속 친구들과 함께하는 용기 이야기",
     scenes: [
-      scene("마법 거울","🪞","A queen looks into a magic mirror.","왕비가 마법 거울을 바라봐요.","mirror","거울","🪞","What do you see?","I see a mirror!"),
-      scene("용감한 숲길","🌲","Snow White walks bravely through the green forest.","백설공주는 푸른 숲길을 용감하게 걸어요.","brave","용감한","💛","Are you brave?","I am brave!"),
+      scene("마법 거울","🪞","The queen sees Jaehee Snow White in a magic mirror.","왕비가 마법 거울 속에서 재희백설공주를 봐요.","mirror","거울","🪞","What do you see?","I see a mirror!"),
+      scene("용감한 숲길","🌲","Jaehee walks bravely through the green forest.","재희백설공주는 푸른 숲길을 용감하게 걸어요.","brave","용감한","💛","Are you brave?","I am brave!"),
       scene("작은 오두막","🏡","She finds a tiny cottage under the trees.","나무 아래에서 작은 오두막을 발견해요.","house","집","🏡","What do you see?","I see a house!"),
       scene("일곱 친구","👋","Seven little friends come home and say hello.","일곱 명의 작은 친구들이 돌아와 인사해요.","friend","친구","🫶","Who are they?","They are my friends!"),
-      scene("함께 정리해요","🧹","Snow White and her friends clean the cottage together.","백설공주와 친구들이 오두막을 함께 정리해요.","clean","청소하다","🧹","Shall we clean?","Let's clean!"),
+      scene("함께 정리해요","🧹","Jaehee and her friends clean the cottage together.","재희백설공주와 친구들이 오두막을 함께 정리해요.","clean","청소하다","🧹","Shall we clean?","Let's clean!"),
       scene("맛있는 저녁","🥣","They share warm soup and sing a happy song.","따뜻한 수프를 나누고 즐거운 노래를 불러요.","soup","수프","🥣","Do you like soup?","I like soup!"),
       scene("낯선 방문객","🚪","A visitor knocks on the cottage door.","낯선 방문객이 오두막 문을 두드려요.","door","문","🚪","Who is it?","Who is at the door?"),
-      scene("반짝이는 사과","🍎","Snow White sees a shiny red apple and feels sleepy.","백설공주는 반짝이는 빨간 사과를 보고 잠이 와요.","apple","사과","🍎","What color is it?","It is red!"),
-      scene("친구들의 노래","🎵","Her friends sing gently, and Snow White wakes up.","친구들이 다정하게 노래하자 백설공주가 깨어나요.","wake","깨다","☀️","Are you awake?","I am awake!"),
+      scene("반짝이는 사과","🍎","Jaehee sees a shiny red apple and feels sleepy.","재희백설공주는 반짝이는 빨간 사과를 보고 잠이 와요.","apple","사과","🍎","What color is it?","It is red!"),
+      scene("친구들의 노래","🎵","Her friends sing gently, and Jaehee wakes up.","친구들이 다정하게 노래하자 재희백설공주가 깨어나요.","wake","깨다","☀️","Are you awake?","I am awake!"),
       scene("숲속 축하 파티","🌼","The forest fills with flowers, music, and happy friends.","숲이 꽃과 음악, 행복한 친구들로 가득해요.","together","함께","👭","Shall we celebrate?","Let's play together!")
     ]
   },
