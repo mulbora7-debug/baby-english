@@ -19,7 +19,20 @@ h1,h2,p{margin:0}
 .welcome h1{font-size:clamp(1.35rem,2.6vw,2rem);color:#9d174d}
 .welcome p{margin-top:2px;color:var(--muted);font-weight:750;font-size:.92rem}
 .continue-btn{min-height:46px;padding:0 20px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-weight:900;cursor:pointer}
-.book-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;overflow-y:auto}
+.book-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;overflow-y:auto}
+.story-book.mint{border-color:#5cced1;background:linear-gradient(145deg,#fff,#e6fffc)}
+.story-book.mint::before,.story-book.mint::after{background:#14b8a6}
+@media (orientation:landscape) and (min-width:700px){
+  .home-view .book-grid .story-book{row-gap:4px;padding:8px}
+  .home-view .book-grid .book-emoji{font-size:clamp(2.5rem,10vh,6rem)}
+  .home-view .book-grid .book-copy strong,.home-view .book-grid .book-copy small{min-height:0}
+  .home-view .book-grid .book-open{margin:0}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:580px){
+  .home-view .book-grid .story-book{grid-template-columns:26% 1fr;grid-template-rows:auto auto}
+  .home-view .book-grid .book-emoji{grid-row:1/3}
+  .home-view .book-grid .book-copy small{display:none}
+}
 .book-copy{min-width:0;word-break:keep-all;text-wrap:balance}
 .book-grid .book-copy strong{font-size:clamp(1rem,1.8vw,1.65rem);line-height:1.3;min-height:2.6em;display:grid;place-items:center}
 .book-grid .book-copy small{min-height:2.8em;font-size:.9rem}

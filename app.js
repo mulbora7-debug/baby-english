@@ -77,11 +77,27 @@ const stories = {
       scene("무지개 아래 인사","🌈","The rain stops. Jaehee takes a bow under a rainbow.","비가 그쳐요. 재희가 무지개 아래에서 허리를 숙여 인사해요.","rainbow","무지개","🌈","What do you see?","A rainbow!"),
       scene("한 번 더 다 같이","🩰","“Again!” her friends cheer. Now they all dance together.","“한 번 더!” 친구들이 외쳐요. 이번에는 모두 함께 춤을 춰요.","dance","춤추다","💃","Will you dance with me?","Let's dance!")
     ]
+  },
+  doctor: {
+    title: "재희 의사선생님", emoji: "🩺", character: "👩‍⚕️", theme: "mint", tagline: "곰돌이에게서 삑삑 소리가 나요!",
+    scenes: [
+      scene("장난감 병원","🏥","Doctor Jaehee opens the door to her toy clinic.","재희 의사 선생님이 장난감 병원 문을 열어요.","doctor","의사","👩‍⚕️","Who is the doctor?","Doctor Jaehee!"),
+      scene("곰돌이의 비밀","🧸","A teddy bear walks in. Squeak, squeak!","곰돌이가 걸어 들어와요. 한 걸음마다 삑, 삑!","bear","곰","🧸","Who is here?","A teddy bear!"),
+      scene("살며시 손을 잡아요","🤝","Teddy is scared. Jaehee holds his hand.","곰돌이가 겁이 났어요. 재희가 살며시 손을 잡아 줘요.","hand","손","✋","Can you hold my hand?","Yes, I can!"),
+      scene("콩닥콩닥","🩺","Jaehee listens to his heart with her stethoscope. Thump, thump!","재희가 청진기로 심장 소리를 들어요. 콩닥콩닥!","heart","심장","❤️","What do you hear?","Thump, thump!"),
+      scene("귀를 쫑긋","👂","Jaehee puts her ear near his tummy. All quiet!","재희가 곰돌이 배에 귀를 대요. 아무 소리도 안 나요!","ear","귀","👂","Can you point to your ear?","Here it is!"),
+      scene("폴짝 뛰면 삑!","🐇","Teddy jumps like a rabbit. Squeak! There it is again!","곰돌이가 토끼처럼 폴짝 뛰어요. 삑! 또 그 소리예요!","rabbit","토끼","🐇","Can you jump?","I can jump!"),
+      scene("빨간 신발","👟","The sound comes from his red shoe!","빨간 신발 안에서 소리가 나요!","shoe","신발","👟","What color is the shoe?","It is red!"),
+      scene("신발 안에 누가 있지?","🦆","Jaehee finds a little yellow toy duck inside!","재희가 신발 속에서 작은 노란 장난감 오리를 찾아냈어요!","duck","오리","🦆","What did she find?","A yellow duck!"),
+      scene("삑삑이의 정체","😂","Teddy squeezes the duck. Squeak! They both laugh.","곰돌이가 오리를 꾹 눌러요. 삑! 둘이 함께 깔깔 웃어요.","laugh","웃다","😂","Can you laugh with me?","Ha, ha, ha!"),
+      scene("다음 손님은 오리","⭐","Teddy gives Jaehee a star sticker. Now the duck wants a checkup!","곰돌이가 재희에게 별 스티커를 줘요. 이번엔 오리가 진찰을 받고 싶대요!","star","별","⭐","Who is next?","The duck!")
+    ]
   }
 };
 
 // Additional vocabulary tied to the scene where the child hears it.
 const extraWords = {
+  doctor: {1:["door","문","🚪"],3:["scared","겁이 난","😨"],4:["stethoscope","청진기","🩺"],7:["red","빨간색","🔴"],8:["yellow","노란색","🟡"]},
   cinderella: {3:["wand","지팡이","🪄"],4:["pumpkin","호박","🎃"],5:["blue","파란색","🔵"],6:["music","음악","🎵"],9:["prince","왕자","🤴"]},
   snowwhite: {1:["queen","왕비","👑"],2:["forest","숲","🌲"],4:["seven","일곱","7️⃣"],6:["song","노래","🎵"],10:["flower","꽃","🌼"]},
   mermaid: {1:["palace","궁전","🏰"],2:["pearl","진주","⚪"],5:["warm","따뜻한","☀️"],7:["steps","발걸음","👣"],10:["sea","바다","🌊"]},
@@ -124,7 +140,7 @@ function render(){
 function renderHome(){
   const continueKey = Object.keys(stories).find(key=>progressFor(key)>0 && progressFor(key)<stories[key].scenes.length);
   screen.innerHTML=`<section class="home-view">
-    <header class="welcome"><span class="sparkle">✨</span><div><h1>오늘은 어떤 공주를 만날까요?</h1><p>동화 한 편에 영어 단어 15개씩 배워요!</p></div><div class="home-tools"><button data-voice>🔊 목소리</button>${continueKey?`<button class="continue-btn" data-continue>▶ 이어서</button>`:""}</div></header>
+    <header class="welcome"><span class="sparkle">✨</span><div><h1>오늘은 어떤 이야기를 읽을까요?</h1><p>동화 한 편에 영어 단어 15개씩 배워요!</p></div><div class="home-tools"><button data-voice>🔊 목소리</button>${continueKey?`<button class="continue-btn" data-continue>▶ 이어서</button>`:""}</div></header>
     <div class="book-grid">${Object.entries(stories).map(([key,story])=>{const done=progressFor(key);return `<button class="story-book ${story.theme}" data-story="${key}"><span class="book-emoji">${story.emoji}</span><span class="book-copy"><strong>${story.title}</strong><small>${story.tagline}</small><span class="book-progress"><i style="width:${done*10}%"></i></span><em>${done} / 10 장</em></span><span class="book-open">책 열기 ›</span></button>`}).join("")}</div>
   </section>`;
   screen.querySelector("[data-voice]").onclick=voiceSettings;
@@ -159,7 +175,7 @@ function renderScene(){
 function storyPage(item){
   return `<main class="story-page"><div class="scene-picture"><span>${item.emoji}</span><i>✨</i><i>⭐</i><div class="word-list">${item.words.map((w,i)=>`<button data-word="${i}"><strong>🔊 ${w.en}</strong><small>${w.ko}</small></button>`).join("")}</div></div>
     <div class="story-panel"><p class="english-line">${item.en}</p><p class="korean-line">${item.ko}</p><div class="voice-row"><button data-say="en">🇺🇸 영어 듣기</button><button data-say="ko">🇰🇷 한국어 듣기</button></div>
-      <section class="talk-box"><span class="character-face">👸</span><div><small>캐릭터가 물어봐요</small><strong>${item.ask}</strong></div><button data-reply>💬 ${item.reply}</button></section>
+      <section class="talk-box"><span class="character-face">${stories[state.storyKey].character || "👸"}</span><div><small>캐릭터가 물어봐요</small><strong>${item.ask}</strong></div><button data-reply>💬 ${item.reply}</button></section>
     </div></main><footer class="scene-actions"><button data-prev ${state.sceneIndex===0?"disabled":""}>← 이전 장</button><button class="magic-btn" data-play>그림 놀이 하기 ✨</button></footer>`;
 }
 
