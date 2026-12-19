@@ -1,297 +1,477 @@
-const scene = (title, emoji, en, ko, word, wordKo, wordEmoji, ask, reply) => ({
-  title, emoji, en, ko, word, wordKo, wordEmoji, ask, reply
+const shelf = [
+  ["snowy","재희공주의 스노위를 찾아라!","Where’s Snowy?"],
+  ["rhythm","재희공주와 DJ 캣닢의 음악회","DJ Catnip’s Concert"],
+  ["astronaut","우주비행사 재희","Space Adventure"],
+  ["cinderella","재희 신데렐라","Cinderella"],
+  ["snowwhite","재희 백설공주","Snow White"],
+  ["mermaid","재희 인어공주","The Little Mermaid"],
+  ["rapunzel","라푼젤 재희 공주","Rapunzel"],
+  ["dinosaur","공룡 탐험가 재희 공주","Dinosaur Adventure"],
+  ["president","대통령 재희 공주","President Jaehee"],
+  ["lawyer","변호사 재희 공주","Lawyer Jaehee"],
+  ["clinic","재희 의사 선생님","Doctor Jaehee"],
+  ["doctor","재희의 장난감 병원","Jaehee’s Toy Clinic"],
+  ["sleepingBeauty","잠자는 숲속의 재희 공주","Sleeping Beauty"],
+  ["ballerina","발레리나 재희 공주","Ballerina Princess"]
+];
+const decks = {};
+shelf.forEach(([key]) => {
+  decks[key] = [];
+  stories[key].scenes.forEach((item, i) => {
+    item.words = [{en:item.word, ko:item.wordKo, emoji:item.wordEmoji}];
+    const extra = extraWords[key][i+1];
+    if (extra) item.words.push({en:extra[0], ko:extra[1], emoji:extra[2]});
+    decks[key].push(...item.words);
+  });
 });
 
-const stories = {
-  cinderella: {
-    title: "재희신데렐라", emoji: "👗", theme: "rose", tagline: "친절한 마음과 반짝이는 무도회",
-    scenes: [
-      scene("친절한 재희신데렐라","🧹","Jaehee Cinderella is kind. She helps every day.","재희신데렐라는 친절해요. 매일 즐겁게 도와줘요.","help","돕다","🤝","Can you help?","I can help!"),
-      scene("반짝이는 초대장","💌","A shiny invitation arrives for the royal ball.","왕궁 무도회에서 온 반짝이는 초대장이 도착해요.","invitation","초대장","💌","What is this?","It is an invitation!"),
-      scene("다정한 요정","🪄","A kind fairy comes with a sparkling wand.","다정한 요정이 반짝이는 지팡이를 들고 와요.","fairy","요정","🧚","Who is she?","She is a fairy!"),
-      scene("호박 마차","🎃","The pumpkin turns into a beautiful coach.","호박이 아름다운 마차로 변해요.","coach","마차","🎃","What is it?","It is a coach!"),
-      scene("파란 드레스","👗","Jaehee wears a blue dress and glass shoes.","재희신데렐라는 파란 드레스와 유리구두를 신어요.","dress","드레스","👗","What color is it?","It is blue!"),
-      scene("즐거운 춤","💃","Music plays, and Jaehee dances at the ball.","음악이 흐르고 재희신데렐라는 무도회에서 춤을 춰요.","dance","춤추다","💃","Shall we dance?","Let's dance!"),
-      scene("열두 시 종소리","🕛","The clock rings twelve. It is time to go.","시계가 열두 번 울려요. 이제 갈 시간이에요.","clock","시계","🕛","What time is it?","It is time to go!"),
-      scene("작은 유리구두","👠","Jaehee runs home and leaves one glass shoe.","재희신데렐라는 집으로 달리다가 유리구두 한 짝을 남겨요.","shoe","신발","👠","What did she leave?","My shoe!"),
-      scene("구두의 주인","🔎","The prince searches everywhere for the shoe's owner.","왕자는 구두의 주인을 찾으러 여기저기 다녀요.","find","찾다","🔎","Is this yours?","Yes, it is mine!"),
-      scene("행복한 축하","🏰","The shoe fits. Everyone celebrates together.","유리구두가 꼭 맞아요. 모두 함께 행복하게 축하해요.","happy","행복한","😊","How do you feel?","I am happy!")
-    ]
-  },
-  snowwhite: {
-    title: "재희백설공주", emoji: "🍎", theme: "berry", tagline: "숲속 친구들과 함께하는 용기 이야기",
-    scenes: [
-      scene("마법 거울","🪞","The queen sees Jaehee Snow White in a magic mirror.","왕비가 마법 거울 속에서 재희백설공주를 봐요.","mirror","거울","🪞","What do you see?","I see a mirror!"),
-      scene("용감한 숲길","🌲","Jaehee walks bravely through the green forest.","재희백설공주는 푸른 숲길을 용감하게 걸어요.","brave","용감한","💛","Are you brave?","I am brave!"),
-      scene("작은 오두막","🏡","She finds a tiny cottage under the trees.","나무 아래에서 작은 오두막을 발견해요.","house","집","🏡","What do you see?","I see a house!"),
-      scene("일곱 친구","👋","Seven little friends come home and say hello.","일곱 명의 작은 친구들이 돌아와 인사해요.","friend","친구","🫶","Who are they?","They are my friends!"),
-      scene("함께 정리해요","🧹","Jaehee and her friends clean the cottage together.","재희백설공주와 친구들이 오두막을 함께 정리해요.","clean","청소하다","🧹","Shall we clean?","Let's clean!"),
-      scene("맛있는 저녁","🥣","They share warm soup and sing a happy song.","따뜻한 수프를 나누고 즐거운 노래를 불러요.","soup","수프","🥣","Do you like soup?","I like soup!"),
-      scene("낯선 방문객","🚪","A visitor knocks on the cottage door.","낯선 방문객이 오두막 문을 두드려요.","door","문","🚪","Who is it?","Who is at the door?"),
-      scene("반짝이는 사과","🍎","Jaehee sees a shiny red apple and feels sleepy.","재희백설공주는 반짝이는 빨간 사과를 보고 잠이 와요.","apple","사과","🍎","What color is it?","It is red!"),
-      scene("친구들의 노래","🎵","Her friends sing gently, and Jaehee wakes up.","친구들이 다정하게 노래하자 재희백설공주가 깨어나요.","wake","깨다","☀️","Are you awake?","I am awake!"),
-      scene("숲속 축하 파티","🌼","The forest fills with flowers, music, and happy friends.","숲이 꽃과 음악, 행복한 친구들로 가득해요.","together","함께","👭","Shall we celebrate?","Let's play together!")
-    ]
-  },
-  mermaid: {
-    title: "재희 인어공주", emoji: "🧜‍♀️", theme: "ocean", tagline: "바다와 육지를 잇는 우정의 모험",
-    scenes: [
-      scene("푸른 바다 궁전","🏰","Jaehee, the mermaid princess, swims near a coral palace.","재희 인어공주가 산호 궁전 곁을 헤엄쳐요.","swim","헤엄치다","🏊","Can you swim?","I can swim!"),
-      scene("반짝이는 보물","🐚","She collects pretty shells and shiny pearls.","예쁜 조개와 반짝이는 진주를 모아요.","shell","조개","🐚","What is this?","It is a shell!"),
-      scene("커다란 배","🚢","Jaehee looks up and sees a big ship.","재희 인어공주가 위를 보니 커다란 배가 보여요.","ship","배","🚢","What do you see?","I see a ship!"),
-      scene("거센 파도","🌊","Big waves splash, and Jaehee helps a friend.","큰 파도가 철썩이고 재희 인어공주는 친구를 도와줘요.","wave","파도","🌊","Can you help?","I can help!"),
-      scene("따뜻한 모래사장","🏖️","She brings her friend safely to the warm shore.","친구를 따뜻한 모래사장으로 안전하게 데려와요.","safe","안전한","🛟","Are you okay?","I am okay!"),
-      scene("바다의 마법","✨","Gentle sea magic opens a path to the land.","다정한 바다의 마법이 육지로 가는 길을 열어줘요.","magic","마법","✨","Are you ready?","I am ready!"),
-      scene("첫걸음","👣","Jaehee takes her first steps on the land.","재희 인어공주가 육지에서 첫걸음을 내디뎌요.","walk","걷다","🚶","Can you walk?","I can walk!"),
-      scene("꽃이 핀 정원","🌸","She visits a garden full of colorful flowers.","알록달록한 꽃이 가득한 정원에 가요.","flower","꽃","🌸","What do you see?","I see flowers!"),
-      scene("용기 있는 선택","💛","Jaehee chooses kindness and keeps her own voice.","재희 인어공주는 친절을 선택하고 자신의 목소리를 지켜요.","voice","목소리","🎤","Can you sing?","I can sing!"),
-      scene("두 세상의 친구들","🌈","Friends from the sea and land celebrate together.","바다와 육지의 친구들이 모두 함께 축하해요.","friend","친구","🫶","Shall we be friends?","Let's be friends!")
-    ]
-  },
-  sleepingBeauty: {
-    title: "잠자는 숲속의 재희공주", emoji: "🌹", theme: "forest", tagline: "잠든 성을 깨운 장미 한 송이",
-    scenes: [
-      scene("성에서 열린 잔치","🏰","The castle bells ring. Princess Jaehee invites her forest friends to a party.","성에서 종이 울려요. 재희 공주가 숲속 친구들을 잔치에 초대해요.","castle","성","🏰","Where is the party?","In the castle!"),
-      scene("잠드는 마법","🪄","A fairy casts a spell. One little prick will put the princess to sleep.","요정이 마법을 걸어요. 공주가 손을 콕 찔리면 잠이 든대요.","fairy","요정","🧚","Who casts the spell?","A fairy!"),
-      scene("요정의 약속","🌹","A kind fairy says, “A rose will wake her up!”","다정한 요정이 말해요. “장미 한 송이가 공주를 깨워 줄 거예요!”","rose","장미","🌹","What will wake her up?","A rose!"),
-      scene("탑 위의 물레","🧶","One day, the princess finds a spinning wheel in a tower.","어느 날 공주가 탑 위에 올라가 보니 실을 잣는 물레가 있어요.","tower","탑","🗼","Where is the wheel?","In the tower!"),
-      scene("손끝에 콕","😴","Ouch! She pricks her finger. She falls asleep.","아야! 공주가 손가락을 콕 찔려요. 스르르 잠이 들어요.","finger","손가락","☝️","What hurts?","My finger!"),
-      scene("고요한 숲","🌳","Everyone falls asleep. Trees grow all around the castle.","모두 잠이 들어요. 성 둘레에 나무들이 쑥쑥 자라요.","tree","나무","🌳","What grows here?","A tree!"),
-      scene("백 년 뒤의 새","🐦","A hundred years pass. A little bird leads a prince into the forest.","백 년이 흘렀어요. 작은 새가 왕자를 숲으로 이끌어요.","bird","새","🐦","Who leads the way?","A little bird!"),
-      scene("장미가 핀 길","🌹","Red roses bloom. The prince takes one to the princess.","빨간 장미가 활짝 피어요. 왕자가 한 송이를 공주에게 가져가요.","red","빨간색","🔴","What color is the rose?","It is red!"),
-      scene("간질간질 꽃잎","👃","A petal tickles her nose. Achoo! She wakes up!","꽃잎이 공주의 코를 간질여요. 에취! 공주가 눈을 떠요!","nose","코","👃","What tickles?","My nose!"),
-      scene("다시 울리는 종","🔔","The princess rings the bell. Everyone wakes up and cheers!","공주가 종을 울려요. 모두 잠에서 깨어나 환호해요!","bell","종","🔔","Can you ring the bell?","Ding, dong!")
-    ]
-  },
-  ballerina: {
-    title: "발레리나 공주", emoji: "🩰", theme: "peach", tagline: "빗소리에 맞춰 춤추는 재희 공주",
-    scenes: [
-      scene("분홍 발레화","🩰","Princess Jaehee puts on her pink ballet shoes.","재희 공주가 분홍 발레화를 신어요.","shoes","신발","🩰","What do you put on?","My shoes!"),
-      scene("정원의 첫 공연","🌷","Today is Jaehee’s first ballet show in the garden.","오늘은 재희 공주가 정원에서 처음으로 발레 공연을 하는 날이에요.","garden","정원","🏡","Where is the show?","In the garden!"),
-      scene("백조처럼 사뿐","🦢","Jaehee spreads her arms like a swan.","재희가 백조처럼 두 팔을 활짝 펼쳐요.","swan","백조","🦢","Can you be a swan?","I am a swan!"),
-      scene("음악이 멈췄어요","🌧️","Oh no! Here comes the rain. The music stops.","앗, 비가 내려요! 음악이 멈춰요.","rain","비","🌧️","What do you hear?","I hear rain!"),
-      scene("우산 위의 소리","☂️","Tap, tap, tap! Rain taps on a big umbrella.","톡, 톡, 톡! 빗방울이 커다란 우산을 두드려요.","umbrella","우산","☂️","What goes tap, tap?","My umbrella!"),
-      scene("발끝으로 톡톡","👣","Under the porch roof, Jaehee taps her feet. Tap, tap, tap!","지붕 아래로 간 재희가 발끝으로 톡, 톡, 톡!","feet","두 발","👣","Can you tap your feet?","Tap, tap, tap!"),
-      scene("짝짝짝 손뼉","👏","Her friends clap along. Clap, clap, clap!","친구들이 박자에 맞춰 손뼉을 쳐요. 짝, 짝, 짝!","clap","손뼉 치다","👏","Can you clap?","I can clap!"),
-      scene("빙그르르","💃","Jaehee spins to the sound of the rain. Round and round!","재희가 빗소리에 맞춰 돌아요. 빙글빙글!","spin","빙글 돌다","🌀","Can you spin?","Round and round!"),
-      scene("무지개 아래 인사","🌈","The rain stops. Jaehee takes a bow under a rainbow.","비가 그쳐요. 재희가 무지개 아래에서 허리를 숙여 인사해요.","rainbow","무지개","🌈","What do you see?","A rainbow!"),
-      scene("한 번 더 다 같이","🩰","“Again!” her friends cheer. Now they all dance together.","“한 번 더!” 친구들이 외쳐요. 이번에는 모두 함께 춤을 춰요.","dance","춤추다","💃","Will you dance with me?","Let's dance!")
-    ]
-  },
-  doctor: {
-    title: "재희 의사선생님", emoji: "🩺", character: "👩‍⚕️", theme: "mint", tagline: "곰돌이에게서 삑삑 소리가 나요!",
-    scenes: [
-      scene("장난감 병원","🏥","Doctor Jaehee opens the door to her toy clinic.","재희 의사 선생님이 장난감 병원 문을 열어요.","doctor","의사","👩‍⚕️","Who is the doctor?","Doctor Jaehee!"),
-      scene("곰돌이의 비밀","🧸","A teddy bear walks in. Squeak, squeak!","곰돌이가 걸어 들어와요. 한 걸음마다 삑, 삑!","bear","곰","🧸","Who is here?","A teddy bear!"),
-      scene("살며시 손을 잡아요","🤝","Teddy is scared. Jaehee holds his hand.","곰돌이가 겁이 났어요. 재희가 살며시 손을 잡아 줘요.","hand","손","✋","Can you hold my hand?","Yes, I can!"),
-      scene("콩닥콩닥","🩺","Jaehee listens to his heart with her stethoscope. Thump, thump!","재희가 청진기로 심장 소리를 들어요. 콩닥콩닥!","heart","심장","❤️","What do you hear?","Thump, thump!"),
-      scene("귀를 쫑긋","👂","Jaehee puts her ear near his tummy. All quiet!","재희가 곰돌이 배에 귀를 대요. 아무 소리도 안 나요!","ear","귀","👂","Can you point to your ear?","Here it is!"),
-      scene("폴짝 뛰면 삑!","🐇","Teddy jumps like a rabbit. Squeak! There it is again!","곰돌이가 토끼처럼 폴짝 뛰어요. 삑! 또 그 소리예요!","rabbit","토끼","🐇","Can you jump?","I can jump!"),
-      scene("빨간 신발","👟","The sound comes from his red shoe!","빨간 신발 안에서 소리가 나요!","shoe","신발","👟","What color is the shoe?","It is red!"),
-      scene("신발 안에 누가 있지?","🦆","Jaehee finds a little yellow toy duck inside!","재희가 신발 속에서 작은 노란 장난감 오리를 찾아냈어요!","duck","오리","🦆","What did she find?","A yellow duck!"),
-      scene("삑삑이의 정체","😂","Teddy squeezes the duck. Squeak! They both laugh.","곰돌이가 오리를 꾹 눌러요. 삑! 둘이 함께 깔깔 웃어요.","laugh","웃다","😂","Can you laugh with me?","Ha, ha, ha!"),
-      scene("다음 손님은 오리","⭐","Teddy gives Jaehee a star sticker. Now the duck wants a checkup!","곰돌이가 재희에게 별 스티커를 줘요. 이번엔 오리가 진찰을 받고 싶대요!","star","별","⭐","Who is next?","The duck!")
-    ]
-  }
-};
-
-// Additional vocabulary tied to the scene where the child hears it.
-const extraWords = {
-  doctor: {1:["door","문","🚪"],3:["scared","겁이 난","😨"],4:["stethoscope","청진기","🩺"],7:["red","빨간색","🔴"],8:["yellow","노란색","🟡"]},
-  cinderella: {3:["wand","지팡이","🪄"],4:["pumpkin","호박","🎃"],5:["blue","파란색","🔵"],6:["music","음악","🎵"],9:["prince","왕자","🤴"]},
-  snowwhite: {1:["queen","왕비","👑"],2:["forest","숲","🌲"],4:["seven","일곱","7️⃣"],6:["song","노래","🎵"],10:["flower","꽃","🌼"]},
-  mermaid: {1:["palace","궁전","🏰"],2:["pearl","진주","⚪"],5:["warm","따뜻한","☀️"],7:["steps","발걸음","👣"],10:["sea","바다","🌊"]},
-  sleepingBeauty: {1:["party","잔치","🎉"],4:["wheel","바퀴","🛞"],5:["sleep","잠자다","😴"],8:["prince","왕자","🤴"],9:["petal","꽃잎","🌸"]},
-  ballerina: {1:["pink","분홍색","🩷"],3:["arms","두 팔","🙆"],4:["music","음악","🎶"],5:["big","커다란","🐘"],7:["friends","친구들","👭"]}
-};
-const decks = {};
-for (const [key,story] of Object.entries(stories)) {
-  decks[key] = story.scenes.flatMap((item,i)=>{
-    const words = [{en:item.word,ko:item.wordKo,emoji:item.wordEmoji}];
-    const extra = extraWords[key][i+1];
-    if (extra) {
-      const [en,ko,emoji] = extra;
-      words.push({en,ko,emoji});
-    }
-    item.words = words;
-    return words;
-  });
+const stage = document.getElementById("screen");
+const $ = selector => stage.querySelector(selector);
+const state = {page:0, book:0, chapter:0, view:"home", auto:""};
+function bookKey(){ return shelf[state.book][0]; }
+function scenes(){ return stories[bookKey()].scenes; }
+function current(){ return scenes()[state.chapter]; }
+function retrieve(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key,JSON.stringify(value)); } catch (_) {}
+}
+// Only the local device knows the optional prefix. Never put it in markup or URLs.
+function localName() {
+  const prefix = retrieve("storyPrefix");
+  return typeof prefix==="string" && /^[가-힣]{1,2}$/.test(prefix) ? prefix+"재희" : "재희";
+}
+function storyLine(item) {
+  return state.chapter===0 && !["cinderella","snowwhite","mermaid","sleepingBeauty","ballerina","doctor"].includes(bookKey())
+    ? item.ko.replace("재희",localName()) : item.ko;
 }
 
-const screen = document.getElementById("screen");
-const storageKey = "fairyEnglishProgressV2";
-const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-const state = { view:"home", storyKey:null, sceneIndex:0 };
-function saveProgress(key,index){ saved[key]=Math.max(saved[key]||0,index); localStorage.setItem(storageKey,JSON.stringify(saved)); }
-function progressFor(key){ return Math.min(saved[key]||0, stories[key].scenes.length); }
+// Import the old "furthest chapter" once. New stars belong to individual chapters.
+const legacy = retrieve("fairyEnglishProgressV2") || {};
+const saved = retrieve("fairyStars") || {};
+const stars = {};
+shelf.forEach(([key]) => {
+  stars[key] = stories[key].scenes.map((_,i) => Array.isArray(saved[key]) ? !!saved[key][i] : i < legacy[key]);
+});
+const count = key => stars[key].filter(Boolean).length;
+function resumeAt() {
+  const next = stars[bookKey()].indexOf(false);
+  return next < 0 ? 0 : next;
+}
+let muted = retrieve("fairyMuted") === true;
+setMuted(muted);
+function shuffle(values) {
+  const copy = values.slice();
+  for (let i = copy.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
+}
 
-function render(){
+const paths = {
+  play: '<path fill="currentColor" stroke="none" d="M6 4Q6 1 9 3L21 10Q24 12 21 14L9 21Q6 23 6 20Z"/>',
+  pause:'<path stroke-width="5" d="M8 5v14M16 5v14"/>',
+  left:'<path stroke-width="4" d="M15 5l-7 7 7 7"/>',
+  right:'<path stroke-width="4" d="M9 5l7 7-7 7"/>',
+  home:'<path d="M2 11l10-9 10 9M4 10v10q0 1 1 1h4v-7h6v7h4q1 0 1-1V10"/>',
+  sound:'<path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M16 8q4 4 0 8M19 4q8 8 0 16"/>',
+  mute:'<path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M16 9l6 6m-6 0l6-6"/>',
+  gear:'<path fill="currentColor" fill-rule="evenodd" stroke-width="1" d="M10 1h4l.8 3 2 .8 2.7-1.3 2.5 3.8-2 2.2.4 2.3 2.3 1.8-1.4 4.2-3-.2-1.8 1.6-.1 2.8H8l-.4-2.9-1.7-1.6-3 .3-1.5-4.2L4 11.7l.3-2.2-2-2.2 2.5-3.8 2.6 1.3 2-.8zM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/>',
+  star:'<path fill="#ffcf36" stroke="#f39a25" stroke-width="1.4" d="M10 3q2-4 4 0l2 4.5 5 .7q4 .5 1 3.5l-3.8 3.5.8 5q.6 3.7-2.8 1.8L12 19.7 7.8 22q-3.4 1.9-2.8-1.8l.8-5L2 11.7Q-1 8.7 3 8.2l5-.7Z"/><path d="M11 6l-1.3 2.7-3 .5" stroke="#fff6b3" stroke-width="1.8"/>',
+  spark:'<path stroke="#fff6be" stroke-width=".7" fill="#ffd450" d="M12 1Q13 10 21 12Q13 13 12 23Q11 13 3 12Q11 10 12 1"/>',
+  talk:'<path d="M5 18C-3 10 4 3 12 3c13 0 14 16 0 16H9l-5 3z"/><path d="M8 11h.1m4 0h.1m4 0h.1"/>',
+  find:'<circle cx="10" cy="10" r="7"/><path stroke-width="4" d="M15 15l6 6"/>',
+  note:'<path d="M10 17V5l11-2v12M10 9l11-2"/><ellipse cx="6.6" cy="18" rx="3.6" ry="2.8" fill="currentColor"/><ellipse cx="17.6" cy="16" rx="3.6" ry="2.8" fill="currentColor"/>',
+  cards:'<g stroke-width="1.3" stroke="#a34a94"><rect x="3" y="4" width="12" height="16" rx="2.5" fill="#aa83ff" transform="rotate(-17 9 12)"/><g transform="rotate(13 15 12)"><rect x="9" y="3" width="13" height="18" rx="2.5" fill="#ff7cac"/><path d="M15.5 16C4 7 16 6 15.5 10C16 6 26 7 15.5 16" fill="white" stroke="none"/></g></g>'
+};
+function icon(name) {
+  return `<svg aria-hidden="true" class="icon ${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
+}
+function button(action,label,inside,style="") {
+  return `<button class="${style}" aria-label="${label}" data-do="${action}">${inside}</button>`;
+}
+function round(action,label,symbol) {
+  return button(action,label,icon(symbol),"round");
+}
+function soundButton() {
+  return round("sound",muted?"소리 켜기":"소리 끄기",muted?"mute":"sound");
+}
+function header(title,back="home",progress="") {
+  const goBack = back==="home" ? "" : round(back,back==="library"?"목차":"이야기","left");
+  return `<header><div>${round("home","처음으로","home")}${goBack}</div><h1>${title}</h1><div>${progress?`<span class="meter">${progress}</span>`:""}${soundButton()}</div></header>`;
+}
+function show(view,html) {
+  clearTimeout(waiting);
   stopSpeech();
-  document.querySelector("[data-audio-status]").textContent="";
-  window.scrollTo(0,0);
-  document.body.dataset.view=state.view;
-  if(state.view==="home") return renderHome();
-  if(state.view==="library") return renderLibrary();
-  if(state.view==="quiz") return renderQuiz();
-  if(state.view==="result") return renderResult();
-  renderScene();
+  state.view = view;
+  state.auto = "";
+  stage.className = view;
+  stage.innerHTML = html;
 }
-
-function renderHome(){
-  const continueKey = Object.keys(stories).find(key=>progressFor(key)>0 && progressFor(key)<stories[key].scenes.length);
-  screen.innerHTML=`<section class="home-view">
-    <header class="welcome"><span class="sparkle">✨</span><div><h1>오늘은 어떤 이야기를 읽을까요?</h1><p>동화 한 편에 영어 단어 15개씩 배워요!</p></div><div class="home-tools"><button data-voice>🔊 목소리</button>${continueKey?`<button class="continue-btn" data-continue>▶ 이어서</button>`:""}</div></header>
-    <div class="book-grid">${Object.entries(stories).map(([key,story])=>{const done=progressFor(key);return `<button class="story-book ${story.theme}" data-story="${key}"><span class="book-emoji">${story.emoji}</span><span class="book-copy"><strong>${story.title}</strong><small>${story.tagline}</small><span class="book-progress"><i style="width:${done*10}%"></i></span><em>${done} / 10 장</em></span><span class="book-open">책 열기 ›</span></button>`}).join("")}</div>
-  </section>`;
-  screen.querySelector("[data-voice]").onclick=voiceSettings;
-  screen.querySelectorAll("[data-story]").forEach(btn=>btn.onclick=()=>{state.storyKey=btn.dataset.story;state.view="library";render();});
-  screen.querySelector("[data-continue]")?.addEventListener("click",()=>{state.storyKey=continueKey;state.sceneIndex=Math.min(progressFor(continueKey),9);state.view="scene";render();});
+function picturePath(i) { return `art/${bookKey()}-${i}.webp`; }
+function wordPicture(word) {
+  return word.en==="coach"
+    ? '<img class="coach" alt="" src="art/cinderella-3.webp">'
+    : picture(word.emoji);
 }
-
-function renderLibrary(){
-  const story=stories[state.storyKey], done=progressFor(state.storyKey);
-  screen.innerHTML=`<section class="library-view ${story.theme}">
-    <header class="view-header"><button data-home>🏠 처음</button><div><h1>${story.emoji} ${story.title}</h1><p>${story.tagline}</p></div><div class="listen-all"><button data-all="en">🇺🇸 전체 듣기</button><button data-all="ko">🇰🇷 전체 듣기</button></div></header>
-    <button class="random-start" data-random>🎲 랜덤 단어 놀이 · ${decks[state.storyKey].length}개</button>
-    <div class="chapter-grid">${story.scenes.map((item,i)=>`<button data-chapter="${i}" class="chapter ${i<done?"done":""}"><span>${item.emoji}</span><strong>${i+1}. ${item.title}</strong><small>${i<done?"⭐ 다시 보기":"▶ 시작하기"}</small></button>`).join("")}</div>
-  </section>`;
-  screen.querySelector("[data-random]").onclick=()=>startGame(decks[state.storyKey],"all");
-  screen.querySelector("[data-home]").onclick=()=>{state.view="home";render();};
-  screen.querySelectorAll("[data-all]").forEach(btn=>btn.onclick=()=>speakAll(story.scenes.map(x=>btn.dataset.all==="ko"?x.ko:x.en),btn.dataset.all==="ko"?"ko-KR":"en-US"));
-  screen.querySelectorAll("[data-chapter]").forEach(btn=>btn.onclick=()=>{state.sceneIndex=+btn.dataset.chapter;state.view="scene";render();});
-}
-
-function renderScene(){
-  const story=stories[state.storyKey], item=story.scenes[state.sceneIndex];
-  const progress=(state.sceneIndex+1)*10;
-  screen.innerHTML=`<section class="scene-view ${story.theme}">
-    <header class="scene-header"><button data-library>← 목차</button><div><strong>${story.title} · ${state.sceneIndex+1}장</strong><span>${item.title}</span></div><div class="scene-progress"><i style="width:${progress}%"></i></div><em>${state.sceneIndex+1}/10</em></header>
-    ${storyPage(item)}
-  </section>`;
-  screen.querySelector("[data-library]").onclick=()=>{state.view="library";render();};
-  bindSceneActions(item);
-}
-
-function storyPage(item){
-  return `<main class="story-page"><div class="scene-picture"><span>${item.emoji}</span><i>✨</i><i>⭐</i><div class="word-list">${item.words.map((w,i)=>`<button data-word="${i}"><strong>🔊 ${w.en}</strong><small>${w.ko}</small></button>`).join("")}</div></div>
-    <div class="story-panel"><p class="english-line">${item.en}</p><p class="korean-line">${item.ko}</p><div class="voice-row"><button data-say="en">🇺🇸 영어 듣기</button><button data-say="ko">🇰🇷 한국어 듣기</button></div>
-      <section class="talk-box"><span class="character-face">${stories[state.storyKey].character || "👸"}</span><div><small>캐릭터가 물어봐요</small><strong>${item.ask}</strong></div><button data-reply>💬 ${item.reply}</button></section>
-    </div></main><footer class="scene-actions"><button data-prev ${state.sceneIndex===0?"disabled":""}>← 이전 장</button><button class="magic-btn" data-play>그림 놀이 하기 ✨</button></footer>`;
-}
-
-function shuffle(values){
-  const result=values.slice();
-  for(let i=result.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [result[i],result[j]]=[result[j],result[i]];
-  }
-  return result;
-}
-
-let game;
-function startGame(words, kind){
-  const cards=shuffle(words);
-  if(kind==="all"){
-    // Keep the first question fresh even when a child reopens the book.
-    const key="fairyFirst:"+state.storyKey;
-    if(cards[0].en===localStorage.getItem(key)) [cards[0],cards[1]]=[cards[1],cards[0]];
-    localStorage.setItem(key,cards[0].en);
-  }
-  game={kind,cards,index:0,missed:new Set()};
-  state.view="quiz";
-  showQuestion();
-}
-function showQuestion(){
-  const target=game.cards[game.index];
-  const others=shuffle(decks[state.storyKey].filter(w=>w.en!==target.en && w.emoji!==target.emoji));
-  const second=others.find(w=>w.emoji!==others[0].emoji);
-  game.choices=shuffle([target,others[0],second]);
-  game.solved=false;
-  render();
-  speak(target.en);
-}
-
-function renderQuiz(){
-  const {cards,index,kind,choices}=game;
-  const target=cards[index];
-  const last=index===cards.length-1;
-  const chapter=kind==="chapter";
-  const story=stories[state.storyKey];
-  const label=chapter?("그림 놀이 · "+(state.sceneIndex+1)+"장"):kind==="review"?"한 번 더 연습":"랜덤 단어 놀이";
-  const nextLabel=!last?"다음 단어":!chapter?"결과 보기":state.sceneIndex===story.scenes.length-1?"이야기 완성! 🏆":"다음 장";
-  const letter=target.en[0].toUpperCase();
-  screen.innerHTML=`<section class="scene-view quiz">
-    <header class="scene-header"><button data-library>목차</button><div><strong>${story.title}</strong><span>${label}</span></div>
-      <div class="scene-progress"><i style="width:${100*(index+1)/cards.length}%"></i></div><em>${index+1}/${cards.length}</em>
+function goHome() {
+  const total = shelf.reduce((sum,[key])=>sum+count(key),0);
+  const books = shelf.slice(state.page*3,state.page*3+3).map(([key,title,en],i)=>{
+    const n = count(key);
+    return `<button class="book ${key}" data-do="book" data-i="${i+state.page*3}">
+      <span class="cover"><img alt="" draggable="false" src="art/${key}.webp">${n ? `<span class="earned">${icon("star")}${n}</span>` : ""}</span>
+      <span class="book-title"><span>${title}<small lang="en">${en}</small></span><i>${icon("play")}</i></span>
+    </button>`;
+  }).join("");
+  const surprise = shelf.length-state.page*3===2 ? button("surprise","아무 책이나 열기",icon("star")+"깜짝 동화!","book surprise") : "";
+  show("home",`<header>
+      ${button("stars","내 별 모음",`${icon("star")}${total} <small>/ ${shelf.length*10}</small>`,"score")}
+      <h1>${icon("spark")} <span class="title-name">재희</span>의 동화 놀이터 ${icon("spark")}</h1>
+      <div>${soundButton()}${round("settings","목소리와 속도","gear")}</div>
     </header>
-    <main class="play-page">
-      <header><span>🎯</span><div><h2><button data-hear lang="en">🔊 ${target.en}</button></h2><p>들리는 단어와 맞는 그림을 눌러 봐요.</p></div>
-        <button data-chant>🎵 ${letter}, ${letter}, ${target.en}!</button>
-      </header>
-      <div class="choice-grid">${choices.map((w,i)=>`<button class="picture-choice" data-choice="${i}"><span>${w.emoji}</span><strong lang="en">${w.en}</strong><small>${w.ko}</small></button>`).join("")}</div>
-      <div class="play-feedback" data-feedback>그림을 누르면 영어와 한국어로 들려요.</div>
-    </main>
-    <footer class="scene-actions"><button data-back>${chapter?"이야기":"다시 섞기"}</button><button class="magic-btn" data-next disabled>${nextLabel}</button></footer>
-  </section>`;
-  screen.querySelector("[data-library]").onclick=goLibrary;
-  screen.querySelector("[data-back]").onclick=()=>{if(chapter){state.view="scene";render()}else startGame(cards,kind)};
-  screen.querySelector("[data-hear]").onclick=()=>speak(target.en);
-  screen.querySelector("[data-chant]").onclick=()=>speak(letter+", "+letter+", "+target.en+"!");
-  const next=screen.querySelector("[data-next]");
-  const feedback=screen.querySelector("[data-feedback]");
-  screen.querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{
-    const choice=choices[Number(btn.dataset.choice)];
-    readLines([[choice.en,"en"],[choice.ko,"ko"]]);
-    if(game.solved)return;
-    screen.querySelectorAll(".wrong").forEach(x=>x.classList.remove("wrong"));
-    if(choice!==target){
-      game.missed.add(target);
-      btn.classList.add("wrong");
-      feedback.textContent="괜찮아요! 다시 들어 볼까요?";
-      return;
-    }
-    game.solved=true;
-    btn.classList.add("correct");
-    next.disabled=false;
-    feedback.textContent="⭐ 맞았어요! "+target.en+" · "+target.ko;
-    if(chapter && last) saveProgress(state.storyKey,state.sceneIndex+1);
+    <div class="shelf">${round("prevShelf","이전 책장","left")}${books}${surprise}${round("nextShelf","다음 책장","right")}</div>
+    <nav aria-label="책장">${shelf.filter((_,i)=>i%3===0).map((_,i)=>`<button data-do="shelf" data-i="${i}" aria-label="${i+1}번 책장" aria-pressed="${state.page===i}"><i></i></button>`).join("")}</nav>
+    <div class="daily">${button("daily","오늘의 짝꿍 찾기",`${icon("cards")} 오늘의 짝꿍 찾기 ${icon("right")}`,"gold")}</div>`);
+  $(".title-name").textContent = localName();
+}
+function turnShelf(n) {
+  const pages = Math.ceil(shelf.length/3);
+  state.page = (n+pages)%pages;
+  goHome();
+  fairyAudio.cue("tap");
+}
+function showStars() {
+  show("album",`${header("내가 모은 별")}<div class="collection">${shelf.slice(state.page*3,state.page*3+3).map(([key,title],i)=>`
+    <button data-do="book" data-i="${state.page*3+i}">
+      <img src="art/${key}${count(key)===10?"-10":""}.webp" alt="">
+      <span>${title}<span class="constellation">${stars[key].map(got=>`<i class="${got?"lit":""}">${icon("star")}</i>`).join("")}</span></span>
+    </button>`).join("")}</div><footer>${round("albumPrev","이전 별","left")}<span>그림을 눌러 별을 모아 봐!</span>${round("albumNext","다음 별","right")}</footer>`);
+}
+
+function library() {
+  const key = bookKey();
+  const next = resumeAt();
+  const title = shelf[state.book][1];
+  show("library",`${header(title,"home",icon("star")+count(key)+"/10")}
+    <div class="chapters">${scenes().map((item,i)=>`
+      <button data-do="chapter" data-i="${i}" class="chapter ${i===next?"bookmark":""}">
+        <span class="thumb"><img src="${picturePath(i)}" alt=""><b>${i+1}</b>${stars[key][i]?icon("star"):""}</span>
+        <span>${item.title}</span>
+      </button>`).join("")}</div>
+    <footer>
+      <button class="pink" data-do="chapter" data-i="${next}">${icon("play")}${next?"이어서":"시작하기"}</button>
+      <button data-do="readEn" aria-label="영어 먼저 전체 듣기">${icon("sound")}영어 먼저</button>
+      <button data-do="readKo" aria-label="한국어 먼저 전체 듣기">${icon("sound")}한국어 먼저</button>
+      <button class="gold" data-do="practice">${icon("find")}단어 놀이</button>
+    </footer>`);
+}
+function langs(en,ko) {
+  return `<div class="langs">
+    <button class="purple" data-do="${en}">${icon("sound")}영어 → 한국어</button>
+    <button class="peach" data-do="${ko}">${icon("sound")}한국어 → 영어</button>
+  </div>`;
+}
+function chapter(index, auto="") {
+  state.chapter = index;
+  const item = current();
+  const last = index===scenes().length-1;
+  show("reader",`${header(item.title,"library",`${index+1} / ${scenes().length}`)}
+    <div class="page">
+      <button class="painting" aria-label="장면 다시 듣기" data-do="both"><img src="${picturePath(index)}" alt="${item.title}">${icon("sound")}</button>
+      <div class="text-box">
+        <div><p lang="en">${item.en}</p><p class="story-ko"></p></div>
+        ${langs("en","ko")}
+        <div class="vocab">${item.words.map((w,i)=>`
+          <button data-do="word" data-i="${i}"><i>${wordPicture(w)}</i><span lang="en">${w.en}<small lang="ko">${w.ko}</small></span></button>`).join("")}
+        </div>
+      </div>
+    </div>
+    <footer>
+      ${button(index?"previous":"library",index?"이전 장":"목차",icon("left")+(index?"이전":"목차"))}
+      ${button("talk","대화하기",icon("talk")+"대화하기","pink")}
+      ${button("quiz","그림 찾기",icon("find")+"그림 찾기","gold")}
+      ${button(last?"library":"next",last?"목차":"다음 장",(last?"목차":"다음")+icon("right"))}
+    </footer>`);
+  $(".story-ko").textContent = storyLine(item);
+  if (muted) return;
+  if (!auto) return readChapter(firstLanguage);
+  state.auto = auto;
+  const play = $(`[data-do="${auto}"]`);
+  play.innerHTML = icon("pause")+"멈춤";
+  play.dataset.do = "pause";
+  readChapter(auto,ok=>{
+    if (!ok || last) return pauseBook();
+    waiting = setTimeout(()=>chapter(index+1,auto),650);
   });
-  next.onclick=()=>{
-    if(!game.solved)return;
-    if(!last){game.index++;showQuestion();return}
-    if(chapter){
-      if(state.sceneIndex===story.scenes.length-1)return goLibrary();
-      state.sceneIndex++;
-      state.view="scene";
-    }else state.view="result";
-    render();
+}
+function pauseBook() {
+  if (!state.auto) return;
+  clearTimeout(waiting);
+  stopSpeech();
+  const play = $('[data-do="pause"]');
+  play.dataset.do = state.auto;
+  play.innerHTML = icon("sound")+(state.auto==="en"?"영어 → 한국어":"한국어 → 영어");
+  state.auto = "";
+}
+let firstLanguage = retrieve("storyFirst") === "ko" ? "ko" : "en";
+function setLanguage(lang) {
+  if (firstLanguage===lang) return;
+  firstLanguage = lang;
+  save("storyFirst",lang);
+}
+function both(en,ko,done) {
+  const lines = [[en,"en"],[ko,"ko"]];
+  readLines(firstLanguage==="ko" ? lines.reverse() : lines,done);
+}
+function readChapter(lang,done) {
+  setLanguage(lang);
+  both(current().en,storyLine(current()),done);
+}
+function ask(lang) {
+  setLanguage(lang);
+  both(current().ask,lines()[0]);
+}
+function sayWord(word) { both(word.en,word.ko); }
+
+function lines(){ return conversations[bookKey()][state.chapter]; }
+function talk() {
+  const item = current();
+  const [ask,ko,emoji,other,alt,second] = lines();
+  show("conversation",`${header("어떻게 대답할까?","back",`${state.chapter+1} / 10`)}
+    <div class="question">
+      <img src="${picturePath(state.chapter)}" alt="">
+      <div><p lang="en">${item.ask}</p><p>${ask}</p></div>
+      ${langs("questionEn","questionKo")}
+    </div>
+    <div class="answers">${[[emoji,item.reply,ko],[second,other,alt]].map(([face,en,kr],i)=>`
+      <button data-do="answer" data-i="${i}"><i>${picture(face)}</i><span lang="en">${en}<small lang="ko">${kr}</small></span></button>`).join("")}
+    </div>
+    <footer><span role="status">하나를 골라 따라 말해 봐!</span><button data-do="quiz" class="gold">${icon("find")}그림 찾기</button></footer>`);
+  both(item.ask,ask);
+}
+function answer(i,el) {
+  const data = lines();
+  const response = data[6+i];
+  const en = i ? data[3] : current().reply;
+  const ko = i ? data[4] : data[1];
+  const previous = $(".selected");
+  if (previous) previous.classList.remove("selected");
+  el.classList.add("selected");
+  $("footer span").textContent = response;
+  const sounds = {
+    rhythm:["magic","beat","clap","beat","tap","beat","magic","star","magic","clap"],
+    rapunzel:{6:"slide"}, astronaut:{3:"rocket",4:"magic"}, snowy:{2:"bunny",7:"magic",8:"bunny"},
+    dinosaur:{3:"roar"}, president:{8:"slide"}, lawyer:{2:"tap",3:"tap",8:"bunny"}
   };
-}
-function goLibrary(){state.view="library";render()}
-function renderResult(){
-  const missed=[...game.missed];
-  screen.innerHTML=`<section class="results">
-    <span>🏆</span><h1>${game.cards.length}개 단어를 모두 찾았어요!</h1>
-    <p>${missed.length?"헷갈렸던 단어를 한 번 더 만나 볼까요?":"모두 한 번에 맞혔어요!"}</p>
-    ${missed.length?`<button data-review>⭐ ${missed.length}개 다시 연습하기</button>`:""}
-    <button data-again>🎲 15개 다시 섞기</button><button data-library>목차</button>
-  </section>`;
-  screen.querySelector("[data-library]").onclick=goLibrary;
-  screen.querySelector("[data-again]").onclick=()=>startGame(decks[state.storyKey],"all");
-  if(missed.length)screen.querySelector("[data-review]").onclick=()=>startGame(missed,"review");
+  const cues = sounds[bookKey()];
+  fairyAudio.cue(cues && cues[state.chapter] || "tap");
+  const reply = [[en,"en"],[ko,"ko"]];
+  if (firstLanguage==="ko") reply.reverse();
+  readLines(reply.concat([[response,"ko"]]));
 }
 
-function bindSceneActions(item){
-  screen.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(item[b.dataset.say],b.dataset.say));
-  screen.querySelector("[data-reply]").onclick=()=>readLines([[item.ask,"en"],[item.reply,"en"]]);
-  screen.querySelector("[data-play]").onclick=()=>startGame(item.words,"chapter");
-  screen.querySelector("[data-prev]").onclick=()=>{if(state.sceneIndex){state.sceneIndex--;render()}};
-  screen.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>{
-    const w=item.words[Number(b.dataset.word)];
-    readLines([[w.en,"en"],[w.ko,"ko"]]);
-  });
+let game, waiting;
+function startGame(words,kind) {
+  const cards = shuffle(words);
+  if (kind==="all") {
+    const key = "firstWord:"+bookKey();
+    if (retrieve(key)===cards[0].en) [cards[0],cards[1]]=[cards[1],cards[0]];
+    save(key,cards[0].en);
+  }
+  game = {kind,cards,index:0,missed:new Set()};
+  question();
+}
+function question() {
+  const {cards,kind,index} = game;
+  const word = cards[index];
+  const choices = [word];
+  for (const w of shuffle(decks[bookKey()])) {
+    if (!choices.some(c=>c.en===w.en || c.emoji===w.emoji || c.ko===w.ko)) choices.push(w);
+    if (choices.length===3) break;
+  }
+  game.choices = shuffle(choices);
+  game.solved = false;
+  const letter = word.en[0].toUpperCase();
+  const chapterGame = kind==="chapter";
+  const next = index+1<cards.length ? "다음 단어" : !chapterGame ? "결과 보기" : state.chapter===9 ? "마침" : "다음 장";
+  show("quiz",`${header("그림을 찾아봐!",chapterGame?"back":"library",`${index+1} / ${cards.length}`)}
+    <div class="prompt">
+      <button data-do="hear" lang="en">${icon("sound")}${word.en}</button>
+      <button data-do="hint" class="peach">${icon("sound")}한국어</button>
+      <button data-do="chant" class="purple">${icon("note")}${letter}, ${letter}!</button>
+    </div>
+    <div class="choices">${game.choices.map((w,i)=>`
+      <button data-do="choice" data-i="${i}" aria-label="${w.ko}">
+        <i>${wordPicture(w)}</i><span lang="en">${w.en}</span>
+      </button>`).join("")}</div>
+    <footer><span role="status">잘 듣고 그림을 콕!</span>
+      <button class="pink" data-do="advance" disabled>${next} ${icon("right")}</button>
+    </footer>`);
+  speak(word.en);
+}
+function choose(i,el) {
+  const word = game.choices[i];
+  const target = game.cards[game.index];
+  sayWord(word);
+  if (game.solved) return;
+  if (target!==word) {
+    game.missed.add(target);
+    el.classList.add("dim");
+    $("footer span").textContent = word.ko+"! 이번엔 "+target.ko+" 그림을 찾아봐!";
+    return;
+  }
+  game.solved = true;
+  el.classList.add("win");
+  el.insertAdjacentHTML("beforeend",icon("star"));
+  fairyAudio.cue("star");
+  const complete = game.kind==="chapter" && game.index===game.cards.length-1;
+  const first = complete && !stars[bookKey()][state.chapter];
+  $("footer span").textContent = (first?"별을 모았어! ":"맞았어! ")+word.en+" · "+word.ko;
+  $("footer button").disabled = false;
+  if (first) {
+    stars[bookKey()][state.chapter]=true;
+    save("fairyStars",stars);
+  }
+}
+function advance() {
+  if (!game.solved) return;
+  if (++game.index<game.cards.length) return question();
+  if (game.kind==="chapter" && state.chapter<9) return chapter(state.chapter+1);
+  const story = game.kind==="chapter";
+  const missed = game.missed.size;
+  show("result",`<div class="reward">
+    <img src="${picturePath(10)}" alt="">
+    <h2>${story?"마지막 장까지 왔어!":`${game.cards.length}개 모두 찾았어!`}</h2>
+    <footer>
+      <button data-do="library">${icon("left")}목차</button>
+      ${missed ? `<button class="gold" data-do="review">다시 연습 ${missed}개</button>`:""}
+      <button class="pink" data-do="${story?"home":"practice"}">${story?"다른 동화":"한 번 더!"}${icon("right")}</button>
+    </footer></div>`);
+  fairyAudio.cue("finish");
 }
 
-function syncHeight(){document.documentElement.style.setProperty("--app-height",`${Math.round(window.visualViewport?.height||window.innerHeight)}px`);}
-syncHeight(); window.addEventListener("resize",syncHeight,{passive:true}); window.visualViewport?.addEventListener("resize",syncHeight,{passive:true});
-render();
+// Rotate three distinct pictures at local midnight, with a new layout on replay.
+let memory;
+function daily() {
+  const today = new Date();
+  const day = Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000);
+  const pool = [];
+  shelf.forEach(([key])=>decks[key].forEach(w=>{
+    if (!pool.some(x=>x.emoji===w.emoji || x.en===w.en)) pool.push(w);
+  }));
+  const set = [0,1,2].map(i=>pool[(day*3+i)%pool.length]);
+  memory = {words:shuffle(set.concat(set)), first:null, found:0, lock:false};
+  show("memory",`${header("오늘의 짝꿍 찾기","home","0 / 3")}
+    <div class="pairs">${memory.words.map((w,i)=>`
+      <button data-do="flip" aria-label="${i+1}번 카드" data-i="${i}">${icon("star")}</button>`).join("")}</div>
+    <footer><span role="status">같은 그림 두 장을 찾아봐!</span>
+      <button data-do="daily" class="gold">다시 섞기</button></footer>`);
+}
+function flip(el,i) {
+  if (memory.lock || el.classList.contains("open")) return;
+  const word = memory.words[i];
+  el.innerHTML = `<i>${wordPicture(word)}</i><span lang="en">${word.en}</span>`;
+  el.classList.add("open");
+  el.setAttribute("aria-label",word.ko);
+  sayWord(word);
+  const first = memory.first;
+  memory.first = null;
+  if (!first) {
+    memory.first = el;
+    $("footer span").textContent = word.en+" · "+word.ko;
+    return;
+  }
+  if (memory.words[+first.dataset.i]!==word) {
+    memory.lock = true;
+    $("footer span").textContent = word.ko+"! 짝꿍은 어디 있을까?";
+    waiting = setTimeout(()=>{
+      [el,first].forEach(card=>{
+        card.innerHTML = icon("star");
+        card.classList.remove("open");
+        card.setAttribute("aria-label",(+card.dataset.i+1)+"번 카드");
+      });
+      memory.lock = false;
+    },1100);
+    return;
+  }
+  const all = ++memory.found===3;
+  [el,first].forEach(card=>card.classList.add("win"));
+  $(".meter").textContent = memory.found+" / 3";
+  $("footer span").textContent = all?"짝꿍을 모두 찾았어!":"짝꿍이야! "+word.en+" · "+word.ko;
+  fairyAudio.cue(all?"finish":"star");
+}
+
+function openBook(i) {
+  state.book = i;
+  state.page = Math.floor(i/3);
+  library();
+  fairyAudio.cue("tap");
+}
+function toggleSound(el) {
+  muted = !muted;
+  setMuted(muted);
+  save("fairyMuted",muted);
+  el.outerHTML = soundButton();
+  if (!muted) fairyAudio.cue("tap");
+}
+const actions = {
+  home:goHome, stars:showStars, settings:voiceSettings, sound:toggleSound,
+  nextShelf:()=>turnShelf(state.page+1), prevShelf:()=>turnShelf(state.page-1),
+  albumNext:()=>{turnShelf(state.page+1);showStars();},
+  albumPrev:()=>{turnShelf(state.page-1);showStars();},
+  shelf:(_,i)=>turnShelf(i), book:(_,i)=>openBook(i),
+  surprise:()=>openBook(Math.floor(Math.random()*shelf.length)),
+  library, chapter:(_,i)=>chapter(i), pause:pauseBook,
+  readEn:()=>chapter(0,"en"), readKo:()=>chapter(0,"ko"),
+  previous:()=>chapter(state.chapter-1), next:()=>chapter(state.chapter+1),
+  back:()=>chapter(state.chapter),
+  en:()=>readChapter("en"), ko:()=>readChapter("ko"),
+  both:()=>both(current().en,storyLine(current())),
+  word:(_,i)=>sayWord(current().words[i]),
+  talk, answer:(el,i)=>answer(i,el),
+  questionEn:()=>ask("en"), questionKo:()=>ask("ko"),
+  quiz:()=>startGame(current().words,"chapter"),
+  practice:()=>startGame(decks[bookKey()],"all"),
+  review:()=>startGame(Array.from(game.missed),"review"),
+  choice:(el,i)=>choose(i,el), advance,
+  hear:()=>{setLanguage("en");sayWord(game.cards[game.index]);},
+  hint:()=>{setLanguage("ko");sayWord(game.cards[game.index]);},
+  chant:()=>{
+    const word = game.cards[game.index].en;
+    const letter = word[0].toUpperCase();
+    speak(`${letter}, ${letter}, ${word}!`);
+  },
+  daily, flip
+};
+stage.addEventListener("click",event=>{
+  const el = event.target.closest("button[data-do]");
+  if (!el || el.disabled) return;
+  const action = el.dataset.do;
+  if (state.auto) pauseBook();
+  actions[action](el,Number(el.dataset.i));
+});
+let startTouch;
+stage.addEventListener("touchstart",e=>{
+  startTouch = state.view==="home" && e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+stage.addEventListener("touchend",e=>{
+  if (!startTouch || state.view!=="home") return;
+  const dx = e.changedTouches[0].clientX-startTouch.clientX;
+  const dy = e.changedTouches[0].clientY-startTouch.clientY;
+  startTouch = null;
+  if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) turnShelf(state.page+(dx<0?1:-1));
+},{passive:true});
+function syncHeight() {
+  const viewport = window.visualViewport;
+  const height = viewport && viewport.scale===1 ? viewport.height : window.innerHeight;
+  document.documentElement.style.setProperty("--vh",Math.floor(height)/100+"px");
+}
+syncHeight();
+window.addEventListener("resize",syncHeight,{passive:true});
+if (window.visualViewport) window.visualViewport.addEventListener("resize",syncHeight,{passive:true});
+document.addEventListener("visibilitychange",()=>{
+  if (document.hidden) { pauseBook(); stopSpeech(); }
+});
+goHome();

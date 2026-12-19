@@ -1,73 +1,193 @@
-// Reuse one player so a tap can start a sequence on mobile browsers.
-const player = new Audio();
-const voicePrefs = {en:"F1",ko:"F1",rate:1,...JSON.parse(localStorage.getItem("fairyNarrator")||"{}")};
-let pendingAudio;
-function stopSpeech(){
-  clearTimeout(pendingAudio);
-  player.onended = player.onerror = null;
-  player.pause();
-  if (window.speechSynthesis?.speaking) window.speechSynthesis.cancel();
-}
-function readLines(lines){
-  stopSpeech();
-  const status = document.querySelector("[data-audio-status]");
-  status.textContent = "";
-  function play(i){
-    const [text,lang] = lines[i];
-    const id = audioIndex[lang][text];
-    const next = () => {
-      if(i+1 < lines.length) pendingAudio = setTimeout(()=>play(i+1),380);
-    };
-    function unavailable(){
-      status.textContent = "음성을 불러오지 못했어요. 다시 눌러 주세요.";
+// Use a single player for the selected recordings. Never preload a whole book.
+var narrator = (function () {
+  "use strict";
+  var player = window.Audio ? new window.Audio() : null;
+  var prefs = { en: "F1", ko: "F1", rate: 1 };
+  var message = document.querySelector("[data-audio-status]");
+  var sequence = 0;
+  var muted = false;
+  var timer;
+
+  try {
+    var savedPrefs = JSON.parse(localStorage.getItem("fairyNarrator") || "{}");
+    if (savedPrefs.en === "F2") prefs.en = "F2";
+    if (savedPrefs.ko === "F2") prefs.ko = "F2";
+    if ([0.85, 1.1].indexOf(savedPrefs.rate) >= 0) prefs.rate = savedPrefs.rate;
+  } catch (_) { /* Storage may be unavailable in a private browser. */ }
+
+  function releaseClip() {
+    if (!player) return;
+    player.onplaying = player.onended = player.onerror = null;
+    player.pause();
+    if (player.hasAttribute("src") && !player.ended) {
+      player.removeAttribute("src");
+      player.load();
     }
-    if (!id) return unavailable();
-    player.onended = next;
-    player.onerror = unavailable;
-    player.src = "audio/"+voicePrefs[lang]+"/"+id+".mp3?v=3";
-    player.playbackRate = voicePrefs.rate;
-    player.play().catch(e=>{if(e.name!=="AbortError") unavailable()});
   }
-  play(0);
-}
-function speak(text,lang="en"){
-  readLines([[text,lang.slice(0,2)]]);
-}
-function speakAll(lines,lang){
-  readLines(lines.map(text=>[text,lang.slice(0,2)]));
-}
-function voiceSettings(){
-  stopSpeech();
-  const panel=document.getElementById("voices");
-  panel.innerHTML=`
-    <form method="dialog">
-      <h2>목소리와 속도</h2>
-      ${["en","ko"].map(lang=>`<div class="voice-setting">
-        <label for="voice-${lang}">${lang==="en"?"영어":"한국어"}</label>
-        <select id="voice-${lang}" data-lang="${lang}">
-          <option value="F1">목소리 1</option><option value="F2">목소리 2</option>
-        </select>
-        <button type="button" data-preview="${lang}">🔊 미리 듣기</button>
-      </div>`).join("")}
-      <label for="pace">읽는 속도</label>
-      <select id="pace"><option value="0.85">더 천천히</option><option value="1">보통</option><option value="1.1">조금 빠르게</option></select>
-      <button class="finish">완료</button>
-    </form>`;
-  function sample(lang){
-    speak(stories.ballerina.scenes[0][lang],lang);
+
+  function cancelLines() {
+    sequence++;
+    clearTimeout(timer);
+    releaseClip();
+    fairyAudio.cancelSpeech();
+    if (message) message.textContent = "";
   }
-  function save(){
-    localStorage.setItem("fairyNarrator",JSON.stringify(voicePrefs));
+
+  function stop() {
+    cancelLines();
+    fairyAudio.stop();
   }
-  for(const select of panel.querySelectorAll("[data-lang]")){
-    const lang=select.dataset.lang;
-    select.value=voicePrefs[lang];
-    select.onchange=()=>{voicePrefs[lang]=select.value;save();sample(lang)};
+
+  function mute(value) {
+    muted = !!value;
+    if (muted) cancelLines();
+    fairyAudio.setMuted(muted);
   }
-  for(const b of panel.querySelectorAll("[data-preview]")) b.onclick=()=>sample(b.dataset.preview);
-  const pace=panel.querySelector("#pace");
-  pace.value=String(voicePrefs.rate);
-  pace.onchange=()=>{voicePrefs.rate=Number(pace.value);save();sample("en")};
-  panel.onclose=stopSpeech;
-  panel.showModal();
+
+  function read(lines, done) {
+    cancelLines();
+    var run = sequence;
+    var index = 0;
+    var allPlayed = true;
+
+    function complete(ok) {
+      if (run !== sequence) return;
+      if (!ok && !muted && message) {
+        message.textContent = "소리가 안 나요. 다시 눌러 볼까요?";
+        timer = setTimeout(function () { message.textContent = ""; }, 3000);
+      }
+      if (done) done(ok);
+    }
+
+    function playLine() {
+      if (run !== sequence) return;
+      var text = lines[index][0];
+      var lang = (lines[index][1] || "en").slice(0, 2);
+      var clips = typeof audioIndex !== "undefined" && audioIndex[lang];
+      var id = clips && (clips[text] || clips[text.replace(/재희 (신데렐라|백설공주)/g, "재희$1")]);
+
+      function next(ok) {
+        if (run !== sequence) return;
+        if (!ok) allPlayed = false;
+        if (++index === lines.length) return complete(allPlayed);
+        timer = setTimeout(playLine, 380);
+      }
+
+      function useDevice() {
+        fairyAudio.speak(text, lang, next, prefs.rate);
+      }
+      if (!player || !id) return useDevice();
+
+      // A rejected play() and an audio error may arrive for the same line.
+      var active = true;
+      function finishClip(ok) {
+        if (!active || run !== sequence) return;
+        active = false;
+        clearTimeout(timer);
+        releaseClip();
+        if (ok) next(true);
+        else useDevice();
+      }
+      function failed() { finishClip(false); }
+      player.onerror = failed;
+      player.onended = function () { finishClip(true); };
+      player.onplaying = function () {
+        if (!active || run !== sequence) return;
+        clearTimeout(timer);
+        var duration = isFinite(player.duration) ? player.duration : 15;
+        timer = setTimeout(failed, 4000 + 1000 * duration / prefs.rate);
+      };
+      timer = setTimeout(failed, 4500);
+      try {
+        player.src = "audio/" + prefs[lang] + "/" + id + ".mp3?v=3";
+        player.playbackRate = prefs.rate;
+        var playback = player.play();
+        if (playback && playback.catch) playback.catch(failed);
+      } catch (_) { failed(); }
+    }
+
+    if (muted || !lines.length) timer = setTimeout(function () { complete(false); }, 0);
+    else playLine();
+  }
+
+  function settings() {
+    stop();
+    var panel = document.getElementById("voices");
+    panel.innerHTML = `
+      <form method="dialog">
+        <h2>목소리와 속도</h2>
+        ${["en","ko"].map(lang=>`<div class="voice-setting">
+          <label for="voice-${lang}">${lang==="en"?"영어":"한국어"}</label>
+          <select id="voice-${lang}" data-lang="${lang}">
+            <option value="F1">목소리 1</option><option value="F2">목소리 2</option>
+          </select>
+          <button type="button" data-preview="${lang}">미리 듣기</button>
+        </div>`).join("")}
+        <label for="pace">읽는 속도</label>
+        <select id="pace"><option value="0.85">더 천천히</option><option value="1">보통</option><option value="1.1">조금 빠르게</option></select>
+        <div class="voice-setting name-setting">
+          <label for="prefix">이 기기에서만 쓸 성</label>
+          <input id="prefix" type="text" autocomplete="off" maxlength="2" placeholder="성" inputmode="text" pattern="[가-힣]{1,2}">재희
+        </div>
+        <small>비워 두면 재희로 나와요. 새 동화의 첫 장에 적용돼요.</small>
+        <p role="status"></p>
+        <button class="finish" type="submit">완료</button>
+        <small>AI 합성 음성 · Supertonic 2 / 기기 음성</small>
+        <small>그림 기호 · Twemoji © Twitter, Inc. 및 기여자 (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>)</small>
+      </form>`;
+    var hint = panel.querySelector("[role=status]");
+    var previews = {
+      en: "Princess Jaehee puts on her pink ballet shoes.",
+      ko: "재희 공주가 분홍 발레화를 신어요."
+    };
+    function sample(lang) {
+      hint.textContent = "";
+      if (muted) {
+        hint.textContent = "소리를 켜면 미리 들을 수 있어요.";
+        return;
+      }
+      read([[previews[lang], lang]], function (ok) {
+        if (!ok) hint.textContent = "다시 눌러 주세요.";
+      });
+    }
+    function save() {
+      try { localStorage.setItem("fairyNarrator", JSON.stringify(prefs)); } catch (_) {}
+    }
+    panel.querySelectorAll("[data-lang]").forEach(function (select) {
+      var lang = select.dataset.lang;
+      select.value = prefs[lang];
+      select.onchange = function () { prefs[lang] = select.value; save(); sample(lang); };
+    });
+    panel.querySelectorAll("[data-preview]").forEach(function (button) {
+      button.onclick = function () { sample(button.dataset.preview); };
+    });
+    var pace = panel.querySelector("#pace");
+    pace.value = String(prefs.rate);
+    pace.onchange = function () { prefs.rate = Number(pace.value); save(); sample("en"); };
+    var prefix = panel.querySelector("#prefix");
+    prefix.value = localName().slice(0,-2);
+    panel.querySelector("form").onsubmit = function (event) {
+      event.preventDefault();
+      try {
+        localStorage.setItem("storyPrefix", JSON.stringify(prefix.value));
+        document.querySelector(".title-name").textContent = localName();
+      } catch (_) { /* Keep the default name if storage is disabled. */ }
+      if (panel.close) panel.close();
+      else { panel.removeAttribute("open"); stop(); }
+    };
+    panel.onclose = stop;
+    if (panel.showModal) panel.showModal();
+    else panel.setAttribute("open", "");
+  }
+
+  return { stop: stop, read: read, settings: settings, mute: mute };
+})();
+
+function readLines(lines, done) { narrator.read(lines, done); }
+function speak(text, lang, done) { readLines([[text, lang || "en"]], done); }
+function speakAll(lines, lang, done) {
+  readLines(lines.map(function (text) { return [text, lang]; }), done);
 }
+function stopSpeech() { narrator.stop(); }
+function setMuted(value) { narrator.mute(value); }
+function voiceSettings() { narrator.settings(); }
