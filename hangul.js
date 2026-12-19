@@ -12,15 +12,19 @@ function localName() { return "재희"; }
   const lastBook = hangulBooks.length - 1;
   const music = ["beat","bunny","beat","magic","clap"];
   const actions = ["","손을 흔들어 봐!","발을 콩콩 굴러 봐!","","같이 박수를 쳐 볼까?"];
-  let progress = {dress:0, stars:0, next:0, done:[], pages:[], wins:[], muted:false};
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && Array.isArray(saved.wins)) Object.assign(progress,saved);
-  } catch (_) { /* The game also works with storage disabled. */ }
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch (_) {}
+  const progress = {dress:0, stars:0, next:0, done:[], pages:[], wins:[], muted:false};
+  let snapshot;
+  // A restored tab can act before the storage event arrives. Apply each change
+  // to the latest save, never the whole state left in a background tab.
+  function save(change) {
+    syncProgress();
+    change();
+    try {
+      const raw = JSON.stringify(progress);
+      localStorage.setItem(storageKey,raw);
+      snapshot = raw;
+    } catch (_) { /* Keep playing in memory if storage is unavailable. */ }
   }
-  setMuted(progress.muted);
   let book, page, game, dressingFromStory = false, auto = false, timer;
   const shape = {
     home:"M3 11L12 3L21 11V21H15V14H9V21H3Z",
@@ -38,6 +42,37 @@ function localName() { return "재희"; }
   const button = (act,content,cls="",extra="") => `<button data-act="${act}" class="${cls}" ${extra}>${content}</button>`;
   const round = (act,name,label) => button(act,icon(name),"round",`aria-label="${label}"`);
   const sound = () => round("sound",progress.muted?"mute":"sound",progress.muted?"소리 켜기":"소리 끄기");
+  const score = () => `<span class="stars" aria-label="별 ${progress.stars}개">${wordArt(26)}${progress.stars}</span>`;
+  function syncProgress() {
+    const {muted,stars,dress} = progress;
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw || raw===snapshot) return;
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.wins)) return;
+      Object.assign(progress,saved);
+      snapshot = raw;
+    } catch (_) { return; }
+    if (muted!==progress.muted) {
+      if (progress.muted) endAuto();
+      updateSound();
+    }
+    if (stars===progress.stars && dress===progress.dress) return;
+    // Keep the current page or quiz intact, even if another tab turns a page.
+    if (stage.className==="shelf") return shelf(true);
+    if (stage.className==="closet") return closet(dressingFromStory,true);
+    const counter = stage.querySelector(".stars");
+    if (counter) counter.outerHTML=score();
+    const character=stage.querySelector(".princess");
+    if (character) character.src="art/ko-dress"+progress.dress+".webp";
+  }
+  function updateSound() {
+    setMuted(progress.muted);
+    const control=stage.querySelector('[data-act="sound"]');
+    if (control) control.outerHTML=sound();
+    const toggle=stage.querySelector('[data-act="auto"]');
+    if (toggle) toggle.disabled=progress.muted;
+  }
   function say(...texts) {
     readLines(texts.filter(Boolean).map(t=>[t,"ko"]));
   }
@@ -47,7 +82,7 @@ function localName() { return "재희"; }
     auto = false;
     stage.className = view;
     stage.innerHTML = `<header><div>${left || round("home","home","처음으로")}</div>
-      <h1>${title}</h1><div>${right}<span class="stars" aria-label="별 ${progress.stars}개">${wordArt(26)}${progress.stars}</span>${sound()}</div></header>${content}`;
+      <h1>${title}</h1><div>${right}${score()}${sound()}</div></header>${content}`;
   }
   function today() {
     const d = new Date();
@@ -71,7 +106,7 @@ function localName() { return "재희"; }
       round("help","play","놀이 안내 듣기"));
   }
 
-  function shelf() {
+  function shelf(silent=false) {
     const cards = hangulBooks.map((b,i)=>{
       const completed = progress.done[i];
       const focus = [0,6,13,15,24,29,30][i];
@@ -82,10 +117,10 @@ function localName() { return "재희"; }
     });
     show("shelf","한글 동화",`<section class="books">${cards.join("")}
       ${button("closet",icon("hanger")+"옷 갈아입기","wardrobe")}</section>`);
-    say("어떤 동화를 읽어 볼까?");
+    if (!silent) say("어떤 동화를 읽어 볼까?");
   }
 
-  function closet(fromStory) {
+  function closet(fromStory,silent=false) {
     dressingFromStory = fromStory;
     show("closet","공주 꾸미기",`
       <section class="split">
@@ -100,18 +135,18 @@ function localName() { return "재희"; }
       </section>
       <footer>${button("find",wordArt(26)+"별 모으기","pill cream")}
         ${button("dressed",wordArt(35)+(fromStory?"동화로 돌아가기":"이 옷으로 동화 보기"),"pill pink")}</footer>`);
-    say("마음에 드는 드레스를 골라 봐!");
+    if (!silent) say("마음에 드는 드레스를 골라 봐!");
   }
 
   function wear(n) {
+    syncProgress();
     const label = stage.querySelector(".preview strong");
     if (progress.stars<needs[n]) {
       label.textContent = "별 "+(needs[n]-progress.stars)+"개 더 모으면 열려요!";
       say("별을 모으면 이 옷을 입을 수 있어!");
       return;
     }
-    progress.dress=n;
-    save();
+    save(()=>{ progress.dress=n; });
     label.textContent=dresses[n]+" 드레스";
     stage.querySelector(".preview img").outerHTML=princess();
     stage.querySelectorAll(".rack button").forEach((el,i)=>el.setAttribute("aria-pressed",i===n));
@@ -120,8 +155,10 @@ function localName() { return "재희"; }
   }
 
   function openBook(i) {
-    book = i;
-    read(progress.pages[book] || 0);
+    syncProgress();
+    book = i===undefined ? progress.next : i;
+    page = progress.pages[book] || 0;
+    read(page);
   }
   const autoLabel = () => auto ? icon("pause")+"멈춤" : icon("play")+"쭉 듣기";
   function endAuto() {
@@ -134,9 +171,9 @@ function localName() { return "재희"; }
   }
   function read(index, playAll=false) {
     const b = hangulBooks[book];
+    // Wearing a dress and coming back to the same page isn't a new bookmark.
+    if (index!==page) save(()=>{ progress.pages[book]=index; });
     page = index;
-    progress.pages[book]=page;
-    save();
     const [word,line]=b.pages[page];
     const id=book*5+page;
     const art = book===lastBook ? img("dj","partner") : "";
@@ -174,18 +211,18 @@ function localName() { return "재희"; }
     readLines(lines,ok=>{
       if (!auto) return;
       if (!ok) return endAuto();
-      timer=setTimeout(()=>page===4 ? finishBook() : read(page+1,true),850);
+      timer=setTimeout(()=>page===4 ? reward(true) : read(page+1,true),850);
     });
   }
-  function finishBook() {
-    progress.done[book]=true;
-    progress.pages[book]=0;
-    progress.next=(book+1)%hangulBooks.length;
-    reward(true);
-  }
   function reward(story) {
-    progress.stars++;
-    save();
+    save(()=>{
+      if (story) {
+        progress.done[book]=true;
+        progress.pages[book]=0;
+        progress.next=(book+1)%hangulBooks.length;
+      }
+      progress.stars++;
+    });
     const unlock=needs.indexOf(progress.stars);
     const message=unlock>=0 ? "새 드레스가 열렸어!" : story?"동화 끝! 이번엔 글자를 찾아볼까?":"멋져! 다음에도 같이 놀자!";
     show("reward","별을 받았어!",`
@@ -248,8 +285,9 @@ function localName() { return "재희"; }
     if (game.solved) return;
     if (n!==game.n) return hint();
     game.solved=true;
-    if (!game.hint) progress.wins[n]=Math.min(2,game.level+1);
-    save();
+    if (!game.hint) save(()=>{
+      progress.wins[n]=Math.max(progress.wins[n]||0,Math.min(2,game.level+1));
+    });
     stage.querySelector(".choices").classList.add("reveal");
     el.classList.add("correct");
     const praise=["참 잘했어!","그래, 바로 이거야!","딩동댕!"][game.index%3];
@@ -261,10 +299,10 @@ function localName() { return "재희"; }
   }
 
   const handlers = {
-    home,shelf, help:()=>say("한글 동화, 글자 찾기, 공주 꾸미기! 뭘 해 볼까?"),
+    home,shelf:()=>shelf(), help:()=>say("한글 동화, 글자 찾기, 공주 꾸미기! 뭘 해 볼까?"),
     dj:()=>openBook(lastBook), book:(el,n)=>openBook(n),
-    another:()=>openBook(progress.next), closet:()=>closet(false),change:()=>closet(true),
-    dressed:()=>dressingFromStory ? read(page) : openBook(progress.next),
+    another:()=>openBook(), closet:()=>closet(false),change:()=>closet(true),
+    dressed:()=>dressingFromStory ? read(page) : openBook(),
     wear:(el,n)=>wear(n), line:()=>narrate(false), auto:()=>narrate(true),
     word:()=>{
       const w=hangulBooks[book].pages[page][0];
@@ -275,17 +313,14 @@ function localName() { return "재희"; }
       void prop.offsetWidth;
       prop.classList.add("hop");
     },
-    previous:()=>read(page-1), next:()=>page===4?finishBook():read(page+1),
+    previous:()=>read(page-1), next:()=>page===4?reward(true):read(page+1),
     find:()=>find(), practice:()=>find(true), hint,choose,
     hear:()=>game.solved?say(words[game.n]):say(game.question,words[game.n]),
     advance:()=>++game.index===game.targets.length?reward(false):ask(),
-    sound:el=>{
-      progress.muted=!progress.muted;
-      setMuted(progress.muted);
-      save();
-      el.outerHTML=sound();
-      const toggle=stage.querySelector('[data-act="auto"]');
-      if (toggle) toggle.disabled=progress.muted;
+    sound:()=>{
+      const muted=!progress.muted;
+      save(()=>{ progress.muted=muted; });
+      updateSound();
       if (!progress.muted) say("소리가 켜졌어!");
     }
   };
@@ -307,5 +342,9 @@ function localName() { return "재희"; }
   if(window.visualViewport) window.visualViewport.addEventListener("resize",resize);
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) endAuto(); });
   window.addEventListener("pagehide",endAuto);
+  window.addEventListener("storage",event=>{ if (event.key===storageKey) syncProgress(); });
+  window.addEventListener("pageshow",syncProgress);
+  syncProgress();
+  setMuted(progress.muted);
   home();
 })();

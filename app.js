@@ -36,7 +36,7 @@ shelf.forEach(([key]) => {
 
 const stage = document.getElementById("screen");
 const $ = selector => stage.querySelector(selector);
-const state = {page:0, book:0, chapter:0, view:"home", auto:""};
+const state = {page:0, book:0, chapter:0, view:"home", auto:null};
 function bookKey(){ return shelf[state.book][0]; }
 function scenes(){ return stories[bookKey()].scenes; }
 function current(){ return scenes()[state.chapter]; }
@@ -64,7 +64,27 @@ shelf.forEach(([key]) => {
   stars[key] = stories[key].scenes.map((_,i) => Array.isArray(saved[key]) ? !!saved[key][i] : i < legacy[key]);
 });
 const count = key => stars[key].filter(Boolean).length;
+// Awards are cumulative, even when an older tab is still open.
+function mergeStars() {
+  const latest = retrieve("fairyStars") || {};
+  shelf.forEach(([key]) => {
+    if (Array.isArray(latest[key])) {
+      stars[key] = stars[key].map((got,i) => got || !!latest[key][i]);
+    }
+  });
+}
+const bookmarks = {};
+function remember(index) {
+  const key = bookKey();
+  bookmarks[key] = index;
+  save("fairyPage:"+key,index);
+}
 function resumeAt() {
+  const key = bookKey();
+  const index = retrieve("fairyPage:"+key);
+  if (Number.isInteger(index) && index>=0 && index<scenes().length) return index;
+  if (key in bookmarks) return bookmarks[key];
+  // Before the first visit after the update, keep the old starting point.
   const next = stars[bookKey()].indexOf(false);
   return next < 0 ? 0 : next;
 }
@@ -115,7 +135,7 @@ function show(view,html) {
   clearTimeout(waiting);
   stopSpeech();
   state.view = view;
-  state.auto = "";
+  state.auto = null;
   stage.className = view;
   stage.innerHTML = html;
 }
@@ -195,8 +215,8 @@ function library() {
       </button>`).join("")}</div>
     <footer>
       <button class="pink" data-do="chapter" data-i="${next}">${icon("play")}${next?"이어서":"시작하기"}</button>
-      <button data-do="readEn" aria-label="영어 먼저 전체 듣기">${icon("sound")}영어 먼저</button>
-      <button data-do="readKo" aria-label="한국어 먼저 전체 듣기">${icon("sound")}한국어 먼저</button>
+      <button data-do="readEn" aria-label="영어 먼저 전체 듣기" ${muted?"disabled":""}>${icon("sound")}영어 먼저</button>
+      <button data-do="readKo" aria-label="한국어 먼저 전체 듣기" ${muted?"disabled":""}>${icon("sound")}한국어 먼저</button>
       <button class="gold" data-do="practice">${icon("find")}단어 놀이</button>
     </footer>`);
 }
@@ -208,6 +228,7 @@ function langs(en,ko) {
 }
 function chapter(index, auto="") {
   state.chapter = index;
+  remember(index);
   const item = current();
   const last = index===scenes().length-1;
   show("reader",`${header(item.title,"library",`${index+1} / ${scenes().length}`)}
@@ -228,25 +249,41 @@ function chapter(index, auto="") {
       ${button(last?"library":"next",last?"목차":"다음 장",(last?"목차":"다음")+icon("right"))}
     </footer>`);
   $(".story-ko").textContent = storyLine(item);
-  if (muted) return;
-  if (!auto) return readChapter(firstLanguage);
-  state.auto = auto;
-  const play = $(`[data-do="${auto}"]`);
-  play.innerHTML = icon("pause")+"멈춤";
-  play.dataset.do = "pause";
-  readChapter(auto,ok=>{
-    if (!ok || last) return pauseBook();
-    waiting = setTimeout(()=>chapter(index+1,auto),650);
-  });
+  if (!auto) {
+    if (!muted) readChapter(firstLanguage);
+    return;
+  }
+  state.auto = {lang:auto, button:$('[data-do="'+auto+'"]'), paused:true};
+  resumeBook();
+}
+function resumeBook() {
+  const run = state.auto;
+  if (!run || !run.paused || muted) return;
+  run.paused = false;
+  run.button.dataset.do = "pause";
+  run.button.innerHTML = icon("pause")+"멈춤";
+  if (run.next) return chapter(state.chapter+1,run.lang);
+  run.pause = readChapter(run.lang,ok=>{
+    if (state.auto!==run || run.paused) return;
+    if (!ok || state.chapter===scenes().length-1) {
+      run.button.dataset.do = run.lang;
+      run.button.innerHTML = icon("sound")+(run.lang==="en"?"영어 → 한국어":"한국어 → 영어");
+      state.auto = null;
+      if (ok) remember(0);
+      return;
+    }
+    run.next = true;
+    waiting = setTimeout(()=>chapter(state.chapter+1,run.lang),650);
+  },run.position);
 }
 function pauseBook() {
-  if (!state.auto) return;
+  const run = state.auto;
+  if (!run || run.paused) return;
   clearTimeout(waiting);
-  stopSpeech();
-  const play = $('[data-do="pause"]');
-  play.dataset.do = state.auto;
-  play.innerHTML = icon("sound")+(state.auto==="en"?"영어 → 한국어":"한국어 → 영어");
-  state.auto = "";
+  run.paused = true;
+  if (!run.next && run.pause) run.position = run.pause();
+  run.button.dataset.do = "resume";
+  run.button.innerHTML = icon("play")+"이어 듣기";
 }
 let firstLanguage = retrieve("storyFirst") === "ko" ? "ko" : "en";
 function setLanguage(lang) {
@@ -254,19 +291,19 @@ function setLanguage(lang) {
   firstLanguage = lang;
   save("storyFirst",lang);
 }
-function both(en,ko,done) {
+function both(en,ko,done,lang=firstLanguage,position) {
   const lines = [[en,"en"],[ko,"ko"]];
-  readLines(firstLanguage==="ko" ? lines.reverse() : lines,done);
+  return readLines(lang==="ko" ? lines.reverse() : lines,done,position);
 }
-function readChapter(lang,done) {
+function readChapter(lang,done,position) {
   setLanguage(lang);
-  both(current().en,storyLine(current()),done);
+  return both(current().en,storyLine(current()),done,lang,position);
 }
 function ask(lang) {
   setLanguage(lang);
   both(current().ask,lines()[0]);
 }
-function sayWord(word) { both(word.en,word.ko); }
+function sayWord(word,lang) { both(word.en,word.ko,null,lang); }
 
 function lines(){ return conversations[bookKey()][state.chapter]; }
 function talk() {
@@ -343,7 +380,7 @@ function question() {
     <footer><span role="status">잘 듣고 그림을 콕!</span>
       <button class="pink" data-do="advance" disabled>${next} ${icon("right")}</button>
     </footer>`);
-  speak(word.en);
+  sayWord(word);
 }
 function choose(i,el) {
   const word = game.choices[i];
@@ -361,6 +398,7 @@ function choose(i,el) {
   el.insertAdjacentHTML("beforeend",icon("star"));
   fairyAudio.cue("star");
   const complete = game.kind==="chapter" && game.index===game.cards.length-1;
+  if (complete) mergeStars();
   const first = complete && !stars[bookKey()][state.chapter];
   $("footer span").textContent = (first?"별을 모았어! ":"맞았어! ")+word.en+" · "+word.ko;
   $("footer button").disabled = false;
@@ -374,6 +412,7 @@ function advance() {
   if (++game.index<game.cards.length) return question();
   if (game.kind==="chapter" && state.chapter<9) return chapter(state.chapter+1);
   const story = game.kind==="chapter";
+  if (story) remember(0);
   const missed = game.missed.size;
   show("result",`<div class="reward">
     <img src="${picturePath(10)}" alt="">
@@ -448,6 +487,7 @@ function toggleSound(el) {
   setMuted(muted);
   save("fairyMuted",muted);
   el.outerHTML = soundButton();
+  stage.querySelectorAll('[data-do="readEn"],[data-do="readKo"],[data-do="resume"]').forEach(b=>{b.disabled=muted;});
   if (!muted) fairyAudio.cue("tap");
 }
 const actions = {
@@ -457,7 +497,7 @@ const actions = {
   albumPrev:()=>{turnShelf(state.page-1);showStars();},
   shelf:(_,i)=>turnShelf(i), book:(_,i)=>openBook(i),
   surprise:()=>openBook(Math.floor(Math.random()*shelf.length)),
-  library, chapter:(_,i)=>chapter(i), pause:pauseBook,
+  library, chapter:(_,i)=>chapter(i), pause:pauseBook, resume:resumeBook,
   readEn:()=>chapter(0,"en"), readKo:()=>chapter(0,"ko"),
   previous:()=>chapter(state.chapter-1), next:()=>chapter(state.chapter+1),
   back:()=>chapter(state.chapter),
@@ -470,8 +510,8 @@ const actions = {
   practice:()=>startGame(decks[bookKey()],"all"),
   review:()=>startGame(Array.from(game.missed),"review"),
   choice:(el,i)=>choose(i,el), advance,
-  hear:()=>{setLanguage("en");sayWord(game.cards[game.index]);},
-  hint:()=>{setLanguage("ko");sayWord(game.cards[game.index]);},
+  hear:()=>sayWord(game.cards[game.index],"en"),
+  hint:()=>sayWord(game.cards[game.index],"ko"),
   chant:()=>{
     const word = game.cards[game.index].en;
     const letter = word[0].toUpperCase();
@@ -483,7 +523,7 @@ stage.addEventListener("click",event=>{
   const el = event.target.closest("button[data-do]");
   if (!el || el.disabled) return;
   const action = el.dataset.do;
-  if (state.auto) pauseBook();
+  if (action!=="pause" && action!=="resume") pauseBook();
   actions[action](el,Number(el.dataset.i));
 });
 let startTouch;
@@ -504,6 +544,16 @@ function syncHeight() {
 }
 syncHeight();
 window.addEventListener("resize",syncHeight,{passive:true});
+window.addEventListener("storage",event=>{
+  if (event.key==="fairyStars") {
+    mergeStars();
+    if (state.view==="home") goHome();
+    if (state.view==="album") showStars();
+    if (state.view==="library") library();
+  } else if (event.key==="fairyPage:"+bookKey() && state.view==="library") {
+    library();
+  }
+});
 if (window.visualViewport) window.visualViewport.addEventListener("resize",syncHeight,{passive:true});
 document.addEventListener("visibilitychange",()=>{
   if (document.hidden) { pauseBook(); stopSpeech(); }

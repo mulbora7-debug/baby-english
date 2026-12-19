@@ -17,7 +17,7 @@ var narrator = (function () {
 
   function releaseClip() {
     if (!player) return;
-    player.onplaying = player.onended = player.onerror = null;
+    player.onloadedmetadata = player.onplaying = player.onended = player.onerror = null;
     player.pause();
     if (player.hasAttribute("src") && !player.ended) {
       player.removeAttribute("src");
@@ -44,11 +44,13 @@ var narrator = (function () {
     fairyAudio.setMuted(muted);
   }
 
-  function read(lines, done) {
+  function read(lines, done, position) {
     cancelLines();
     var run = sequence;
-    var index = 0;
+    var index = position ? position.index : 0;
+    var offset = position ? position.time : 0;
     var allPlayed = true;
+    var playingClip = false;
 
     function complete(ok) {
       if (run !== sequence) return;
@@ -88,6 +90,8 @@ var narrator = (function () {
       function finishClip(ok) {
         if (!active || run !== sequence) return;
         active = false;
+        playingClip = false;
+        offset = 0;
         clearTimeout(timer);
         releaseClip();
         if (ok) next(true);
@@ -96,8 +100,14 @@ var narrator = (function () {
       function failed() { finishClip(false); }
       player.onerror = failed;
       player.onended = function () { finishClip(true); };
+      if (offset > 0) player.onloadedmetadata = function () {
+        if (run !== sequence || !active) return;
+        try { player.currentTime = offset; } catch (_) { /* Older devices replay this line. */ }
+        offset = 0;
+      };
       player.onplaying = function () {
         if (!active || run !== sequence) return;
+        playingClip = true;
         clearTimeout(timer);
         var duration = isFinite(player.duration) ? player.duration : 15;
         timer = setTimeout(failed, 4000 + 1000 * duration / prefs.rate);
@@ -113,6 +123,14 @@ var narrator = (function () {
 
     if (muted || !lines.length) timer = setTimeout(function () { complete(false); }, 0);
     else playLine();
+
+    // Keep only a cursor, never a second audio player. Device TTS restarts its line.
+    return function pause() {
+      if (run !== sequence) return;
+      var time = playingClip ? player.currentTime : offset;
+      cancelLines();
+      return { index: index, time: time };
+    };
   }
 
   function settings() {
@@ -188,7 +206,7 @@ var narrator = (function () {
   return { stop: stop, read: read, settings: settings, mute: mute };
 })();
 
-function readLines(lines, done) { narrator.read(lines, done); }
+function readLines(lines, done, position) { return narrator.read(lines, done, position); }
 function speak(text, lang, done) { readLines([[text, lang || "en"]], done); }
 function speakAll(lines, lang, done) {
   readLines(lines.map(function (text) { return [text, lang]; }), done);
