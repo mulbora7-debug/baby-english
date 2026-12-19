@@ -163,7 +163,8 @@ function goHome() {
     </header>
     <div class="shelf">${round("prevShelf","이전 책장","left")}${books}${surprise}${round("nextShelf","다음 책장","right")}</div>
     <nav aria-label="책장">${shelves.map((_,i)=>`<button data-do="shelf" data-i="${i}" aria-label="${i+1}번 책장" aria-pressed="${state.page===i}"><i></i></button>`).join("")}</nav>
-    <div class="daily">${button("daily","오늘의 짝꿍 찾기",`${icon("cards")} 오늘의 짝꿍 찾기 ${icon("right")}`,"gold")}</div>`);
+    <div class="daily">${button("daily","오늘의 짝꿍 찾기",`${icon("cards")} 오늘의 짝꿍 찾기 ${icon("right")}`,"gold")}
+      <a class="hangul-link pink" href="hangul.html"><b>가</b>한글 놀이터</a></div>`);
   $(".title-name").textContent = localName();
 }
 function turnShelf(n) {
