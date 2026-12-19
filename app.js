@@ -44,7 +44,7 @@ function retrieve(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; }
 }
 function save(key, value) {
-  try { localStorage.setItem(key,JSON.stringify(value)); } catch (_) {}
+  try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch (_) { return false; }
 }
 // Only the local device knows the optional prefix. Never put it in markup or URLs.
 function localName() {
@@ -76,14 +76,20 @@ function mergeStars() {
 const bookmarks = {};
 function remember(index) {
   const key = bookKey();
-  bookmarks[key] = index;
-  save("fairyPage:"+key,index);
+  bookmarks[key] = {index, unsaved:!save("fairyPage:"+key,index)};
+}
+function storedPage(key) {
+  const index = retrieve("fairyPage:"+key);
+  if (Array.isArray(stars[key]) && Number.isInteger(index) && index>=0 && index<stars[key].length) return index;
 }
 function resumeAt() {
   const key = bookKey();
-  const index = retrieve("fairyPage:"+key);
-  if (Number.isInteger(index) && index>=0 && index<scenes().length) return index;
-  if (key in bookmarks) return bookmarks[key];
+  const local = bookmarks[key];
+  // Storage may still return an older page after a failed write.
+  if (local && local.unsaved) return local.index;
+  const index = storedPage(key);
+  if (index!==undefined) return index;
+  if (local) return local.index;
   // Before the first visit after the update, keep the old starting point.
   const next = stars[bookKey()].indexOf(false);
   return next < 0 ? 0 : next;
@@ -550,8 +556,12 @@ window.addEventListener("storage",event=>{
     if (state.view==="home") goHome();
     if (state.view==="album") showStars();
     if (state.view==="library") library();
-  } else if (event.key==="fairyPage:"+bookKey() && state.view==="library") {
-    library();
+  } else if (event.key && event.key.startsWith("fairyPage:")) {
+    const key = event.key.slice("fairyPage:".length);
+    const index = storedPage(key);
+    if (index===undefined) return;
+    bookmarks[key] = {index, unsaved:false};
+    if (key===bookKey() && state.view==="library") library();
   }
 });
 if (window.visualViewport) window.visualViewport.addEventListener("resize",syncHeight,{passive:true});

@@ -58,8 +58,8 @@ h1{font-size:1.62em;color:white;line-height:1.1;text-shadow:0 .065em 0 #6333b6,0
 .cover .princess{width:78%;height:94%;left:-5%}
 .cover-item,.cover-dj{width:39%;right:2%;height:66%}
 .cover-dj{height:92%}
-.cover .earned,.badge{top:3%;right:3%;height:24%}
-.badge{position:absolute;background:#ffea82;border-radius:1em;padding:.25em .6em;color:#80385e;font-size:.72em;height:auto}
+.cover .earned{top:3%;right:3%;height:24%}
+.badge{position:absolute;top:4%;left:4%;background:#ffea82;border-radius:1em;padding:.2em .56em;color:#703856;font-size:.86em;box-shadow:0 .12em .3em #6d396b55}
 .book span:last-child,.rack span{padding:.33em 0 .18em;line-height:1.1;font-size:.96em}
 .wardrobe{height:100%;border-radius:3.6vmin;flex-direction:column;background:linear-gradient(145deg,#fff4f5,#ffdce9);color:#9a4485}
 .wardrobe svg{font-size:3em}

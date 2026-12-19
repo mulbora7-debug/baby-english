@@ -25,7 +25,7 @@ function localName() { return "재희"; }
       snapshot = raw;
     } catch (_) { /* Keep playing in memory if storage is unavailable. */ }
   }
-  let book, page, game, dressingFromStory = false, auto = false, timer;
+  let book, page, game, dressingFromStory = false, auto = false, timer, midnight;
   const shape = {
     home:"M3 11L12 3L21 11V21H15V14H9V21H3Z",
     sound:"M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18",
@@ -79,6 +79,9 @@ function localName() { return "재희"; }
   function show(view,title,content,left,right="") {
     stopSpeech();
     clearTimeout(timer);
+    clearTimeout(midnight);
+    // Keep the reading place through the closet, star game and its reward.
+    if (view==="garden" || view==="reader") dressingFromStory=false;
     auto = false;
     stage.className = view;
     stage.innerHTML = `<header><div>${left || round("home","home","처음으로")}</div>
@@ -106,17 +109,34 @@ function localName() { return "재희"; }
       round("help","play","놀이 안내 듣기"));
   }
 
+  function markToday() {
+    clearTimeout(midnight);
+    if (stage.className!=="shelf" || document.hidden) return;
+    const cover=stage.querySelectorAll(".book .cover")[today()%hangulBooks.length];
+    let badge=stage.querySelector(".badge");
+    if (!badge) {
+      badge=document.createElement("b");
+      badge.className="badge";
+      badge.textContent="오늘";
+    }
+    cover.appendChild(badge);
+    const tomorrow=new Date();
+    tomorrow.setHours(24,0,0,0);
+    midnight=setTimeout(markToday,tomorrow.getTime()-Date.now());
+  }
+
   function shelf(silent=false) {
     const cards = hangulBooks.map((b,i)=>{
       const completed = progress.done[i];
       const focus = [0,6,13,15,24,29,30][i];
       const cover = i===lastBook ? img("dj","cover-dj") : wordArt(focus,"cover-item");
       return button("book",`<span class="cover" ${scene(i)}>${princess()}${cover}
-        ${completed?wordArt(26,"earned"):i===today()%hangulBooks.length?'<b class="badge">오늘</b>':""}</span>
+        ${completed?wordArt(26,"earned"):""}</span>
         <span>${b.title}</span>`,"book",`data-n="${i}"`);
     });
     show("shelf","한글 동화",`<section class="books">${cards.join("")}
       ${button("closet",icon("hanger")+"옷 갈아입기","wardrobe")}</section>`);
+    markToday();
     if (!silent) say("어떤 동화를 읽어 볼까?");
   }
 
@@ -231,7 +251,7 @@ function localName() { return "재희"; }
         <div><h2>${unlock>=0?dresses[unlock]+" 드레스":story?"끝까지 읽었어요!":"모두 찾았어요!"}</h2>
           ${button("closet",icon("hanger")+(unlock>=0?"새 옷 입어 보기":"공주 꾸미기"),"pill purple")}
           ${button(story||game.fromBook?"practice":"find",story?"이야기 글자 찾기":"한 번 더","pill mint")}
-          ${button("another",wordArt(35)+"다음 동화","pill pink")}
+          ${button(dressingFromStory?"dressed":"another",wordArt(35)+(dressingFromStory?"동화로 돌아가기":"다음 동화"),"pill pink")}
         </div>
       </section>`);
     fairyAudio.cue("finish");
@@ -301,7 +321,7 @@ function localName() { return "재희"; }
   const handlers = {
     home,shelf:()=>shelf(), help:()=>say("한글 동화, 글자 찾기, 공주 꾸미기! 뭘 해 볼까?"),
     dj:()=>openBook(lastBook), book:(el,n)=>openBook(n),
-    another:()=>openBook(), closet:()=>closet(false),change:()=>closet(true),
+    another:()=>openBook(), closet:()=>closet(dressingFromStory),change:()=>closet(true),
     dressed:()=>dressingFromStory ? read(page) : openBook(),
     wear:(el,n)=>wear(n), line:()=>narrate(false), auto:()=>narrate(true),
     word:()=>{
@@ -340,7 +360,10 @@ function localName() { return "재희"; }
   resize();
   window.addEventListener("resize",resize);
   if(window.visualViewport) window.visualViewport.addEventListener("resize",resize);
-  document.addEventListener("visibilitychange",()=>{ if(document.hidden) endAuto(); });
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) endAuto();
+    markToday();
+  });
   window.addEventListener("pagehide",endAuto);
   window.addEventListener("storage",event=>{ if (event.key===storageKey) syncProgress(); });
   window.addEventListener("pageshow",syncProgress);

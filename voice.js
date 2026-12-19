@@ -70,6 +70,7 @@ var narrator = (function () {
 
       function next(ok) {
         if (run !== sequence) return;
+        offset = 0;
         if (!ok) allPlayed = false;
         if (++index === lines.length) return complete(allPlayed);
         timer = setTimeout(playLine, 380);
@@ -102,8 +103,8 @@ var narrator = (function () {
       player.onended = function () { finishClip(true); };
       if (offset > 0) player.onloadedmetadata = function () {
         if (run !== sequence || !active) return;
-        try { player.currentTime = offset; } catch (_) { /* Older devices replay this line. */ }
-        offset = 0;
+        // Seeking is asynchronous. Keep the cursor if paused before playback catches up.
+        try { player.currentTime = offset; } catch (_) { offset = 0; }
       };
       player.onplaying = function () {
         if (!active || run !== sequence) return;
@@ -127,7 +128,7 @@ var narrator = (function () {
     // Keep only a cursor, never a second audio player. Device TTS restarts its line.
     return function pause() {
       if (run !== sequence) return;
-      var time = playingClip ? player.currentTime : offset;
+      var time = playingClip && player.currentTime > offset ? player.currentTime : offset;
       cancelLines();
       return { index: index, time: time };
     };
