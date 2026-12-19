@@ -1,4 +1,4 @@
-@font-face{font-family:Jua;src:url(fonts/jua.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jua;src:url(fonts/jua.woff2?v=7) format("woff2");font-weight:400;font-display:swap}
 :root{
   --vh:1vh;--ink:#483372;--grape:#7650cf;
   --side:3vw;--nav:58px;--gap:16px;--pad:18px;
@@ -70,10 +70,10 @@ footer>span{padding:.5em 1em;border-radius:1.2em;background:#fffaf7;color:var(--
   border-radius:calc(var(--radius)*1.08);padding:0;border:6px solid #fffcf2;
   box-shadow:0 5px 0 var(--base-color),0 11px 18px #4d28734d;
 }
-.snowy,.lawyer,.mermaid,.clinic{--top:#3acfc3;--bottom:#139f9d;--base-color:#228f95}
+.snowy,.lawyer,.mermaid,.clinic,.brushing{--top:#3acfc3;--bottom:#139f9d;--base-color:#228f95}
 .rhythm,.cinderella,.ballerina,.rapunzel,.doctor{--top:#ff8abb;--bottom:#ed4f94;--base-color:#c74589}
 .astronaut,.president{--top:#8e89ff;--bottom:#6862df;--base-color:#5c54bb}
-.dinosaur,.snowwhite{--top:#ff9868;--bottom:#f36467;--base-color:#d35353}
+.dinosaur,.snowwhite,.mealtime{--top:#ff9868;--bottom:#f36467;--base-color:#d35353}
 .cover{height:100%;width:100%;position:relative;display:block}
 .cover img{border-radius:calc(var(--radius)*.86) calc(var(--radius)*.86) 0 0;object-position:50% 36%}
 .snowy img{object-position:50% 44%}
@@ -87,6 +87,8 @@ footer>span{padding:.5em 1em;border-radius:1.2em;background:#fffaf7;color:var(--
 .sleepingBeauty .book-title>span{max-width:7em}
 .book-title>span{line-height:1.12}
 @media (orientation:landscape){
+  .collection.duo{grid-template-columns:repeat(2,minmax(0,33%))}
+  .mealtime .book-title,.brushing .book-title,
   .snowy .book-title,.rhythm .book-title,.astronaut .book-title,
   .sleepingBeauty .book-title,.ballerina .book-title,
   .rapunzel .book-title,.dinosaur .book-title,.president .book-title{
@@ -142,6 +144,8 @@ p[lang=en]{font-size:1.42em;color:var(--ink);margin-bottom:.24em;line-height:1.1
 .vocab{width:100%;flex:none}
 .vocab button{padding:.35em .64em;line-height:1.02;border-radius:.8em;background:#fff1cc;box-shadow:0 3px 0 #fbd98e;color:#864872}
 .vocab button:nth-child(2){background:#d9f7f2;box-shadow:0 3px 0 #84d6ce;color:#26786f}
+.pic.detail{display:inline-block;width:1em;height:1em;vertical-align:middle;border-radius:.23em}
+.pink-brush .pic{filter:hue-rotate(156deg)}
 .vocab i:not(.pic),.answers i:not(.pic){font-size:1.62em;margin-right:.3em}
 .vocab small,.answers small{margin-top:.21em;color:#806286}
 #screen.conversation{grid-template-rows:var(--nav) minmax(0,1fr) minmax(0,1.1fr) var(--nav)}

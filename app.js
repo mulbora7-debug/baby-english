@@ -12,15 +12,24 @@ const shelf = [
   ["clinic","재희 의사 선생님","Doctor Jaehee"],
   ["doctor","재희의 장난감 병원","Jaehee’s Toy Clinic"],
   ["sleepingBeauty","잠자는 숲속의 재희 공주","Sleeping Beauty"],
-  ["ballerina","발레리나 재희 공주","Ballerina Princess"]
+  ["ballerina","발레리나 재희 공주","Ballerina Princess"],
+  ["mealtime",stories.mealtime.title,"I Can Feed Myself!"],
+  ["brushing",stories.brushing.title,"I Can Brush My Teeth!"]
 ];
+// Keep the two everyday routines together, one left tap from the first shelf.
+const shelves = [];
+for (let i=0; i<shelf.length;) {
+  const books = shelf.slice(i,i+(shelf.length-i===4 ? 2 : 3));
+  shelves.push(books);
+  i += books.length;
+}
 const decks = {};
 shelf.forEach(([key]) => {
   decks[key] = [];
   stories[key].scenes.forEach((item, i) => {
-    item.words = [{en:item.word, ko:item.wordKo, emoji:item.wordEmoji}];
+    item.words = [{key, en:item.word, ko:item.wordKo, emoji:item.wordEmoji}];
     const extra = extraWords[key][i+1];
-    if (extra) item.words.push({en:extra[0], ko:extra[1], emoji:extra[2]});
+    if (extra) item.words.push({key, en:extra[0], ko:extra[1], emoji:extra[2]});
     decks[key].push(...item.words);
   });
 });
@@ -111,40 +120,62 @@ function show(view,html) {
   stage.innerHTML = html;
 }
 function picturePath(i) { return `art/${bookKey()}-${i}.webp`; }
+// Use the object's actual colour in the story for colour questions and games.
+// Each entry selects a square detail from an existing 360 x 318 illustration.
+const details = {
+  snowy: {"🦋":["snowy-2",370,97,3]},
+  doctor: {"🦆":["doctor-7",340,41,63]},
+  rapunzel: {"🐦":["rapunzel-1",219,4,5]},
+  sleepingBeauty: {"🐦":["rapunzel-1",219,4,5],"🛞":["sleepingBeauty-3",220,100,50]},
+  dinosaur: {"🪁":["dinosaur-4",290,91,0],"🎀":["dinosaur-6",230,87,75]},
+  lawyer: {"⚽":["lawyer-1",320,50,87]},
+  president: {"🛝":["president-6",221,26,29]},
+  mealtime: {"🦆":["mealtime-1",416,52,85]}
+};
+function storyPicture(key,emoji) {
+  if (emoji==="🪥") return `<span class="pink-brush">${picture(emoji)}</span>`;
+  const detail = details[key] && details[key][emoji];
+  if (!detail) return picture(emoji);
+  const [file,size,x,y] = detail;
+  return `<i class="pic detail" aria-hidden="true" style="background:url(art/${file}.webp) no-repeat ${x}% ${y}% / ${size}%"></i>`;
+}
 function wordPicture(word) {
   return word.en==="coach"
     ? '<img class="coach" alt="" src="art/cinderella-3.webp">'
-    : picture(word.emoji);
+    : storyPicture(word.key,word.emoji);
 }
 function goHome() {
   const total = shelf.reduce((sum,[key])=>sum+count(key),0);
-  const books = shelf.slice(state.page*3,state.page*3+3).map(([key,title,en],i)=>{
+  const page = shelves[state.page];
+  const books = page.map(book=>{
+    const [key,title,en] = book;
     const n = count(key);
-    return `<button class="book ${key}" data-do="book" data-i="${i+state.page*3}">
+    return `<button class="book ${key}" data-do="book" data-i="${shelf.indexOf(book)}">
       <span class="cover"><img alt="" draggable="false" src="art/${key}.webp">${n ? `<span class="earned">${icon("star")}${n}</span>` : ""}</span>
       <span class="book-title"><span>${title}<small lang="en">${en}</small></span><i>${icon("play")}</i></span>
     </button>`;
   }).join("");
-  const surprise = shelf.length-state.page*3===2 ? button("surprise","아무 책이나 열기",icon("star")+"깜짝 동화!","book surprise") : "";
+  const surprise = page.length===2 ? button("surprise","아무 책이나 열기",icon("star")+"깜짝 동화!","book surprise") : "";
   show("home",`<header>
       ${button("stars","내 별 모음",`${icon("star")}${total} <small>/ ${shelf.length*10}</small>`,"score")}
       <h1>${icon("spark")} <span class="title-name">재희</span>의 동화 놀이터 ${icon("spark")}</h1>
       <div>${soundButton()}${round("settings","목소리와 속도","gear")}</div>
     </header>
     <div class="shelf">${round("prevShelf","이전 책장","left")}${books}${surprise}${round("nextShelf","다음 책장","right")}</div>
-    <nav aria-label="책장">${shelf.filter((_,i)=>i%3===0).map((_,i)=>`<button data-do="shelf" data-i="${i}" aria-label="${i+1}번 책장" aria-pressed="${state.page===i}"><i></i></button>`).join("")}</nav>
+    <nav aria-label="책장">${shelves.map((_,i)=>`<button data-do="shelf" data-i="${i}" aria-label="${i+1}번 책장" aria-pressed="${state.page===i}"><i></i></button>`).join("")}</nav>
     <div class="daily">${button("daily","오늘의 짝꿍 찾기",`${icon("cards")} 오늘의 짝꿍 찾기 ${icon("right")}`,"gold")}</div>`);
   $(".title-name").textContent = localName();
 }
 function turnShelf(n) {
-  const pages = Math.ceil(shelf.length/3);
+  const pages = shelves.length;
   state.page = (n+pages)%pages;
   goHome();
   fairyAudio.cue("tap");
 }
 function showStars() {
-  show("album",`${header("내가 모은 별")}<div class="collection">${shelf.slice(state.page*3,state.page*3+3).map(([key,title],i)=>`
-    <button data-do="book" data-i="${state.page*3+i}">
+  const page = shelves[state.page];
+  show("album",`${header("내가 모은 별")}<div class="collection${page.length===2?" duo":""}">${page.map(([key,title],i)=>`
+    <button data-do="book" data-i="${shelf.indexOf(page[i])}">
       <img src="art/${key}${count(key)===10?"-10":""}.webp" alt="">
       <span>${title}<span class="constellation">${stars[key].map(got=>`<i class="${got?"lit":""}">${icon("star")}</i>`).join("")}</span></span>
     </button>`).join("")}</div><footer>${round("albumPrev","이전 별","left")}<span>그림을 눌러 별을 모아 봐!</span>${round("albumNext","다음 별","right")}</footer>`);
@@ -246,7 +277,7 @@ function talk() {
       ${langs("questionEn","questionKo")}
     </div>
     <div class="answers">${[[emoji,item.reply,ko],[second,other,alt]].map(([face,en,kr],i)=>`
-      <button data-do="answer" data-i="${i}"><i>${picture(face)}</i><span lang="en">${en}<small lang="ko">${kr}</small></span></button>`).join("")}
+      <button data-do="answer" data-i="${i}"><i>${storyPicture(bookKey(),face)}</i><span lang="en">${en}<small lang="ko">${kr}</small></span></button>`).join("")}
     </div>
     <footer><span role="status">하나를 골라 따라 말해 봐!</span><button data-do="quiz" class="gold">${icon("find")}그림 찾기</button></footer>`);
   both(item.ask,ask);
@@ -263,7 +294,8 @@ function answer(i,el) {
   const sounds = {
     rhythm:["magic","beat","clap","beat","tap","beat","magic","star","magic","clap"],
     rapunzel:{6:"slide"}, astronaut:{3:"rocket",4:"magic"}, snowy:{2:"bunny",7:"magic",8:"bunny"},
-    dinosaur:{3:"roar"}, president:{8:"slide"}, lawyer:{2:"tap",3:"tap",8:"bunny"}
+    dinosaur:{3:"bunny",7:"magic"}, president:{8:"slide"}, lawyer:{2:"tap",3:"tap",8:"bunny"},
+    mealtime:{1:"bunny",4:"star",6:"bunny",9:"magic"}, brushing:{1:"star",6:"bunny",9:"magic"}
   };
   const cues = sounds[bookKey()];
   fairyAudio.cue(cues && cues[state.chapter] || "tap");
@@ -405,7 +437,7 @@ function flip(el,i) {
 
 function openBook(i) {
   state.book = i;
-  state.page = Math.floor(i/3);
+  state.page = shelves.findIndex(page=>page.includes(shelf[i]));
   library();
   fairyAudio.cue("tap");
 }

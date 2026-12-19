@@ -59,9 +59,9 @@ var narrator = (function () {
       if (done) done(ok);
     }
 
-    function playLine() {
+    function playLine(fallbackText) {
       if (run !== sequence) return;
-      var text = lines[index][0];
+      var text = fallbackText || lines[index][0];
       var lang = (lines[index][1] || "en").slice(0, 2);
       var clips = typeof audioIndex !== "undefined" && audioIndex[lang];
       var id = clips && (clips[text] || clips[text.replace(/재희 (신데렐라|백설공주)/g, "재희$1")]);
@@ -74,7 +74,12 @@ var narrator = (function () {
       }
 
       function useDevice() {
-        fairyAudio.speak(text, lang, next, prefs.rate);
+        // Keep reading if a personalised first page cannot use a local Korean voice.
+        var publicText = lang === "ko" && !id && !fallbackText ? text.replace(localName(), "재희") : text;
+        fairyAudio.speak(text, lang, function (ok) {
+          if (!ok && text !== publicText && clips && clips[publicText]) playLine(publicText);
+          else next(ok);
+        }, prefs.rate);
       }
       if (!player || !id) return useDevice();
 

@@ -4,7 +4,7 @@
 other contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Source: [@twemoji/svg 15.0.0](https://www.npmjs.com/package/@twemoji/svg/v/15.0.0).
-For `pictures.webp`, 157 SVGs used in the lessons were selected, scaled to
+For `pictures.webp`, 168 SVGs used in the lessons were selected, scaled to
 96 × 96 pixels, padded by 2 pixels per side, combined in the order listed in
 `pictures.js`, and converted to a transparent 256-color WebP sprite.
 

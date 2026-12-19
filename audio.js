@@ -101,7 +101,6 @@ var fairyAudio = (function () {
     rocket: [[0,155,.49,1180]],
     slide: [[0,950,.4,270]],
     bunny: [[0,370,.13,740], [.17,440,.17,880]],
-    roar: [[0,215,.45,115], [0,225,.45,108]],
     beat: [[0,330,.15,105], [.18,420,.15,145], [.36,330,.20,95]],
     clap: [[0,0,.085], [.2,0,.085]]
   };
@@ -143,13 +142,13 @@ var fairyAudio = (function () {
         var end = at + note[2];
         var source = note[1] ? context.createOscillator() : handClap();
         if (note[1]) {
-          if (name === "roar" || name === "beat") source.type = "triangle";
+          if (name === "beat") source.type = "triangle";
           source.frequency.setValueAtTime(note[1], at);
           if (note[3]) source.frequency.exponentialRampToValueAtTime(note[3], at + note[2] * .7);
         }
         var volume = context.createGain();
         var percussive = name === "clap" || name === "beat";
-        var peak = percussive ? .12 : name === "roar" ? .035 : .055;
+        var peak = percussive ? .12 : .055;
         volume.gain.setValueAtTime(0, at);
         volume.gain.linearRampToValueAtTime(peak, at + (percussive ? .003 : .012));
         if (note[3] && !percussive) volume.gain.linearRampToValueAtTime(peak * .75, at + note[2] * .68);

@@ -51,45 +51,45 @@ const stories = {
   sleepingBeauty: {
     title: "잠자는 숲속의 재희 공주", emoji: "🌹", theme: "forest", tagline: "잠든 성을 깨운 장미 한 송이",
     scenes: [
-      scene("성에서 열린 잔치","🏰","The castle bells ring. Princess Jaehee invites her forest friends to a party.","성에서 종이 울려요. 재희 공주가 숲속 친구들을 잔치에 초대해요.","castle","성","🏰","Where is the party?","In the castle!"),
-      scene("잠드는 마법","🪄","A fairy casts a spell. One little prick will put the princess to sleep.","요정이 마법을 걸어요. 공주가 손을 콕 찔리면 잠이 든대요.","fairy","요정","🧚","Who casts the spell?","A fairy!"),
-      scene("요정의 약속","🌹","A kind fairy says, “A rose will wake her up!”","다정한 요정이 말해요. “장미 한 송이가 공주를 깨워 줄 거예요!”","rose","장미","🌹","What will wake her up?","A rose!"),
-      scene("탑 위의 물레","🧶","One day, the princess finds a spinning wheel in a tower.","어느 날 공주가 탑 위에 올라가 보니 실을 잣는 물레가 있어요.","tower","탑","🗼","Where is the wheel?","In the tower!"),
-      scene("손끝에 콕","😴","Ouch! She pricks her finger. She falls asleep.","아야! 공주가 손가락을 콕 찔려요. 스르르 잠이 들어요.","finger","손가락","☝️","What hurts?","My finger!"),
-      scene("고요한 숲","🌳","Everyone falls asleep. Trees grow all around the castle.","모두 잠이 들어요. 성 둘레에 나무들이 쑥쑥 자라요.","tree","나무","🌳","What grows here?","A tree!"),
-      scene("백 년 뒤의 새","🐦","A hundred years pass. A little bird leads a prince into the forest.","백 년이 흘렀어요. 작은 새가 왕자를 숲으로 이끌어요.","bird","새","🐦","Who leads the way?","A little bird!"),
+      scene("성에서 열린 잔치","🏰","The castle bells ring. Princess Jaehee invites her forest friends to a party.","성에서 종이 울려요. 재희 공주가 숲속 친구들을 잔치에 초대해요.","castle","성","🏰","Where is the party?","At the castle!"),
+      scene("잠드는 마법","🪄","A fairy waves her wand. “Oops! I cast a sleep spell!”","요정이 지팡이를 흔들어요. “앗, 실수로 잠의 마법을 걸었어!”","fairy","요정","🧚","Who waved the wand?","A fairy!"),
+      scene("요정의 약속","🌹","“If Jaehee pricks her finger, she’ll fall asleep. A rose can wake her!”","“재희가 손끝을 찔리면 잠들 거야. 그땐 장미로 깨워 줘!”","rose","장미","🌹","What will wake her up?","A rose!"),
+      scene("탑 위의 물레","🧶","One day, the princess finds a spinning wheel in a tower.","어느 날 공주가 탑 위에 올라가 보니 실을 잣는 물레가 있어요.","tower","탑","🗼","Where is the spinning wheel?","In the tower!"),
+      scene("손끝에 콕","😴","Jaehee pricks her finger on the spinning wheel. Ouch! She falls asleep.","재희가 물레에 손끝을 콕 찔려요. 아야! 재희가 스르르 잠들어요.","finger","손가락","☝️","What did Jaehee hurt?","Her finger!"),
+      scene("고요한 숲","🌳","The spell puts everyone to sleep. Trees grow around the castle.","마법에 걸려 성 안 사람들이 모두 잠들어요. 성 둘레에 나무가 쑥쑥 자라요.","tree","나무","🌳","What grows around the castle?","Trees!"),
+      scene("백 년 뒤의 새","🐦","A hundred years later, a bird sings to a prince. “Bring a rose! Follow me!”","백 년 뒤, 작은 새가 왕자에게 노래해요. “장미를 가져다줘! 날 따라와!”","bird","새","🐦","Who shows the prince the way?","A little bird!"),
       scene("장미가 핀 길","🌹","Red roses bloom. The prince takes one to the princess.","빨간 장미가 활짝 피어요. 왕자가 한 송이를 공주에게 가져가요.","red","빨간색","🔴","What color is the rose?","It is red!"),
-      scene("간질간질 꽃잎","👃","A petal tickles her nose. Achoo! She wakes up!","꽃잎이 공주의 코를 간질여요. 에취! 공주가 눈을 떠요!","nose","코","👃","What tickles?","My nose!"),
-      scene("다시 울리는 종","🔔","The princess rings the bell. Everyone wakes up and cheers!","공주가 종을 울려요. 모두 잠에서 깨어나 환호해요!","bell","종","🔔","Can you ring the bell?","Ding, dong!")
+      scene("간질간질 꽃잎","👃","A petal tickles her nose. Achoo! She wakes up!","꽃잎이 공주의 코를 간질여요. 에취! 공주가 눈을 떠요!","nose","코","👃","What does the petal tickle?","Her nose!"),
+      scene("다시 울리는 종","🔔","Jaehee rings the bell. Everyone wakes up. “Let’s finish our party!”","재희가 종을 울리자 모두 잠에서 깨어나요. “우리 잔치를 마저 하자!”","bell","종","🔔","What sound does the bell make?","Ding, dong!")
     ]
   },
   ballerina: {
     title: "발레리나 재희 공주", emoji: "🩰", theme: "peach", tagline: "빗소리에 맞춰 춤추는 재희 공주",
     scenes: [
-      scene("분홍 발레화","🩰","Princess Jaehee puts on her pink ballet shoes.","재희 공주가 분홍 발레화를 신어요.","shoes","신발","🩰","What do you put on?","My shoes!"),
+      scene("분홍 발레화","🩰","Princess Jaehee puts on her pink ballet shoes.","재희 공주가 분홍 발레화를 신어요.","shoes","신발","🩰","What are you putting on?","My shoes!"),
       scene("정원의 첫 공연","🌷","Today is Jaehee’s first ballet show in the garden.","오늘은 재희 공주가 정원에서 처음으로 발레 공연을 하는 날이에요.","garden","정원","🏡","Where is the show?","In the garden!"),
-      scene("백조처럼 사뿐","🦢","Jaehee spreads her arms like a swan.","재희가 백조처럼 두 팔을 활짝 펼쳐요.","swan","백조","🦢","Can you be a swan?","I am a swan!"),
-      scene("음악이 멈췄어요","🌧️","Oh no! Here comes the rain. The music stops.","앗, 비가 내려요! 음악이 멈춰요.","rain","비","🌧️","What do you hear?","I hear rain!"),
-      scene("우산 위의 소리","☂️","Tap, tap, tap! Rain taps on a big umbrella.","톡, 톡, 톡! 빗방울이 커다란 우산을 두드려요.","umbrella","우산","☂️","What goes tap, tap?","My umbrella!"),
-      scene("발끝으로 톡톡","👣","Under the porch roof, Jaehee taps her feet. Tap, tap, tap!","지붕 아래로 간 재희가 발끝으로 톡, 톡, 톡!","feet","두 발","👣","Can you tap your feet?","Tap, tap, tap!"),
+      scene("백조처럼 사뿐","🦢","Jaehee spreads her arms like a swan.","재희가 백조처럼 두 팔을 활짝 펼쳐요.","swan","백조","🦢","Can you dance like a swan?","Yes! Look at my wings!"),
+      scene("음악이 멈췄어요","🌧️","Rain falls on Jaehee’s violin. She stops playing. “Now what?”","재희의 바이올린에 비가 내려요. 재희가 연주를 멈춰요. “이제 어쩌지?”","rain","비","🌧️","What do you hear?","I hear rain!"),
+      scene("우산 위의 소리","☂️","Tap, tap, tap! Rain hits the big umbrella. “That sounds like a drum!”","톡톡톡! 빗방울이 커다란 우산을 두드려요. “꼭 북소리 같아!”","umbrella","우산","☂️","What’s making that tapping sound?","Rain on the umbrella!"),
+      scene("발끝으로 톡톡","👣","Jaehee sits on the porch. She taps her feet to the beat of the rain.","재희가 지붕 아래에 앉아요. 빗소리에 맞춰 두 발로 톡톡톡!","feet","두 발","👣","Can you tap your feet?","Tap, tap, tap!"),
       scene("짝짝짝 손뼉","👏","Her friends clap along. Clap, clap, clap!","친구들이 박자에 맞춰 손뼉을 쳐요. 짝, 짝, 짝!","clap","손뼉 치다","👏","Can you clap?","I can clap!"),
-      scene("빙그르르","💃","Jaehee spins to the sound of the rain. Round and round!","재희가 빗소리에 맞춰 돌아요. 빙글빙글!","spin","빙글 돌다","🌀","Can you spin?","Round and round!"),
+      scene("빙그르르","💃","Now the rain is her music! Jaehee spins round and round.","이젠 빗소리가 음악이에요! 재희가 빙글빙글 돌아요.","spin","빙글 돌다","🌀","Can you spin?","Yes! Watch me spin!"),
       scene("무지개 아래 인사","🌈","The rain stops. Jaehee takes a bow under a rainbow.","비가 그쳐요. 재희가 무지개 아래에서 허리를 숙여 인사해요.","rainbow","무지개","🌈","What do you see?","A rainbow!"),
       scene("한 번 더 다 같이","🩰","“Again!” her friends cheer. Now they all dance together.","“한 번 더!” 친구들이 외쳐요. 이번에는 모두 함께 춤을 춰요.","dance","춤추다","💃","Will you dance with me?","Let's dance!")
     ]
   },
   doctor: {
-    title: "재희 의사선생님", emoji: "🩺", character: "👩‍⚕️", theme: "mint", tagline: "곰돌이에게서 삑삑 소리가 나요!",
+    title: "재희의 장난감 병원", emoji: "🩺", character: "👩‍⚕️", theme: "mint", tagline: "곰돌이에게서 삑삑 소리가 나요!",
     scenes: [
       scene("장난감 병원","🏥","Doctor Jaehee opens the door to her toy clinic.","재희 의사 선생님이 장난감 병원 문을 열어요.","doctor","의사","👩‍⚕️","Who is the doctor?","Doctor Jaehee!"),
-      scene("곰돌이의 비밀","🧸","A teddy bear walks in. Squeak, squeak!","곰돌이가 걸어 들어와요. 한 걸음마다 삑, 삑!","bear","곰","🧸","Who is here?","A teddy bear!"),
-      scene("살며시 손을 잡아요","🤝","Teddy is scared. Jaehee holds his hand.","곰돌이가 겁이 났어요. 재희가 살며시 손을 잡아 줘요.","hand","손","✋","Can you hold my hand?","Yes, I can!"),
-      scene("콩닥콩닥","🩺","Jaehee listens to his heart with her stethoscope. Thump, thump!","재희가 청진기로 심장 소리를 들어요. 콩닥콩닥!","heart","심장","❤️","What do you hear?","Thump, thump!"),
-      scene("귀를 쫑긋","👂","Jaehee puts her ear near his tummy. All quiet!","재희가 곰돌이 배에 귀를 대요. 아무 소리도 안 나요!","ear","귀","👂","Can you point to your ear?","Here it is!"),
-      scene("폴짝 뛰면 삑!","🐇","Teddy jumps like a rabbit. Squeak! There it is again!","곰돌이가 토끼처럼 폴짝 뛰어요. 삑! 또 그 소리예요!","rabbit","토끼","🐇","Can you jump?","I can jump!"),
-      scene("빨간 신발","👟","The sound comes from his red shoe!","빨간 신발 안에서 소리가 나요!","shoe","신발","👟","What color is the shoe?","It is red!"),
-      scene("신발 안에 누가 있지?","🦆","Jaehee finds a little yellow toy duck inside!","재희가 신발 속에서 작은 노란 장난감 오리를 찾아냈어요!","duck","오리","🦆","What did she find?","A yellow duck!"),
-      scene("삑삑이의 정체","😂","Teddy squeezes the duck. Squeak! They both laugh.","곰돌이가 오리를 꾹 눌러요. 삑! 둘이 함께 깔깔 웃어요.","laugh","웃다","😂","Can you laugh with me?","Ha, ha, ha!"),
+      scene("곰돌이의 비밀","🧸","A teddy bear walks in. Every step makes a squeak!","곰돌이가 걸어 들어와요. 한 걸음마다 삑, 삑!","bear","곰","🧸","Who just walked in?","A teddy bear!"),
+      scene("살며시 손을 잡아요","🤝","“Why do I squeak?” Teddy is scared. Jaehee holds his hand.","“왜 자꾸 삑삑 소리가 나지?” 겁먹은 곰돌이의 손을 재희가 잡아 줘요.","hand","손","✋","Can you hold my hand?","Yes, I can!"),
+      scene("콩닥콩닥","🩺","Jaehee listens to his heart with her stethoscope. Thump, thump! No squeak.","재희가 청진기로 심장 소리를 들어요. 콩닥콩닥! 삑 소리는 안 나요.","heart","심장","❤️","What do you hear?","Thump, thump!"),
+      scene("귀를 쫑긋","👂","Jaehee puts her ear to Teddy’s tummy. Not a sound!","재희가 곰돌이 배에 귀를 대요. 아무 소리도 안 나요!","ear","귀","👂","Can you point to your ear?","Here it is!"),
+      scene("폴짝 뛰면 삑!","🐇","“Try jumping like a rabbit!” Teddy jumps. Squeak! There it is again!","“토끼처럼 뛰어 볼래?” 곰돌이가 폴짝! 삑! 또 그 소리예요!","rabbit","토끼","🐇","Can you jump?","I can jump!"),
+      scene("빨간 신발","👟","Jaehee looks down. The squeak is coming from Teddy’s red shoe!","재희가 아래를 봐요. 삑삑 소리는 곰돌이의 빨간 신발에서 나요!","shoe","신발","👟","What color is the shoe?","It is red!"),
+      scene("신발 안에 누가 있지?","🦆","Jaehee finds a little yellow toy duck in the shoe!","재희가 신발 속에서 작은 노란 장난감 오리를 찾아냈어요!","duck","오리","🦆","What did she find?","A yellow duck!"),
+      scene("삑삑이의 정체","😂","Teddy squeezes the duck. Squeak! “It was you!” They both laugh.","곰돌이가 오리를 꾹 눌러요. 삑! “너였구나!” 둘이 함께 깔깔 웃어요.","laugh","웃다","😂","Can you laugh with me?","Ha, ha, ha!"),
       scene("다음 손님은 오리","⭐","Teddy gives Jaehee a star sticker. Now the duck wants a checkup!","곰돌이가 재희에게 별 스티커를 줘요. 이번엔 오리가 진찰을 받고 싶대요!","star","별","⭐","Who is next?","The duck!")
     ]
   }
