@@ -157,7 +157,8 @@ function goHome() {
   }).join("");
   const surprise = page.length===2 ? button("surprise","아무 책이나 열기",icon("star")+"깜짝 동화!","book surprise") : "";
   show("home",`<header>
-      ${button("stars","내 별 모음",`${icon("star")}${total} <small>/ ${shelf.length*10}</small>`,"score")}
+      <div><a class="round entrance" href="index.html" aria-label="놀이터 선택">${icon("home")}</a>
+      ${button("stars","내 별 모음",`${icon("star")}${total} <small>/ ${shelf.length*10}</small>`,"score")}</div>
       <h1>${icon("spark")} <span class="title-name">재희</span>의 동화 놀이터 ${icon("spark")}</h1>
       <div>${soundButton()}${round("settings","목소리와 속도","gear")}</div>
     </header>

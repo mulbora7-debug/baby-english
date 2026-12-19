@@ -55,6 +55,8 @@ footer>span{padding:.5em 1em;border-radius:1.2em;background:#fffaf7;color:var(--
   grid-row-gap:calc(var(--gap)*.55);padding-bottom:calc(var(--pad)*1.6);
 }
 .home header{grid-template-columns:1fr 2.6fr 1fr}
+.entrance{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#fffdf9;box-shadow:0 4px 0 #cab7f2,0 7px 12px #45276f42}
+@media(orientation:portrait),(max-width:760px){.home .score small{display:none}}
 .home h1{font-size:calc(var(--title)*1.24);text-shadow:0 4px 0 #6946b1,0 6px 12px #593197aa}
 .spark{width:.85em;height:.95em;vertical-align:top;transform:rotate(11deg)}
 .spark:last-child{transform:rotate(-11deg)}

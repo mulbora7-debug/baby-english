@@ -28,6 +28,7 @@ h1{font-size:1.62em;color:white;line-height:1.1;text-shadow:0 .065em 0 #6333b6,0
 .stars{height:calc(var(--btn)*.85);font-size:1.15em;padding:0 .58em 0 .36em}
 .stars img{margin-right:.23em;width:1.36em;height:1.36em}
 .english b{color:#ef478b;margin-right:.32em}
+@media (max-aspect-ratio:7/5){.garden .english b{display:none}.garden .english{padding:0 .45em}}
 .pink,.purple,.mint{color:white;border:.5vmin solid var(--rim);text-shadow:0 .065em .08em #5727496b;background:linear-gradient(var(--light),var(--deep))}
 .pink{--light:#ff85ac;--deep:#ef3987;--base:#bf3070}
 .mint{--light:#44d8c8;--deep:#079f9d;--base:#047a86}
@@ -148,6 +149,7 @@ footer strong{display:flex;align-items:center}
   .menu{grid-gap:2.5vw;align-self:stretch;grid-template-rows:repeat(3,1fr);padding:0 11%}
   .big{height:100%;font-size:1.5em}
   .big img,.blocks{height:88%}
+  .blocks b{font-size:.72em}
   .books{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);padding:0}
   .book span:last-child{font-size:1em}
   .split{grid-template-columns:100%;grid-template-rows:1fr 46%}

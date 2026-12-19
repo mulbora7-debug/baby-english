@@ -1,0 +1,39 @@
+@font-face{font-family:Jua;src:url(fonts/jua.woff2?v=7) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#bfa9f2 url(art/sky.webp) center/cover no-repeat;font-family:Jua,"Malgun Gothic",sans-serif}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;height:100dvh}
+h1{margin:0 0 4.5vmin;display:flex;align-items:center;font-weight:400;font-size:8vmin;line-height:1;color:white;text-shadow:0 .07em #7542bf,0 .13em .2em #53359490}
+h1 img{width:1.35em;margin-right:.2em}
+nav{display:flex;width:119vmin;max-width:91%;height:69%;justify-content:space-between}
+a{width:47.6%;display:flex;flex-direction:column;border:solid 1vmin #fffdf6;border-radius:6vmin;text-decoration:none;color:white;overflow:hidden;background:var(--light);box-shadow:0 1vmin 0 var(--base),0 2vmin 3vmin #42228650;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.english{--light:#9690ff;--deep:#6946db;--base:#5134aa}
+.hangul{--light:#ff89b6;--deep:#ea3784;--base:#b62c71}
+a:focus{outline:.65vmin solid #ffec76;outline-offset:.5vmin}
+a:active{transform:translateY(.7vmin);box-shadow:0 .3vmin 0 var(--base)}
+.scene{position:relative;flex:1;min-height:0;background:center/cover no-repeat}
+.english .scene{background-image:url(art/ko-scene5.webp)}
+.hangul .scene{background-image:url(art/ko-scene0.webp)}
+.scene img{position:absolute;object-fit:contain;object-position:center bottom;bottom:1%;pointer-events:none}
+.scene .snowy{left:2%;width:59%;height:66%;bottom:4%}
+.book{right:2%;width:48%;height:48%}
+.princess{left:0;width:73%;height:72%}
+.dj{right:4%;width:31%;height:59%}
+.letters{position:absolute;top:6%;left:0;width:100%;display:flex;justify-content:center;font-size:7vmin;padding-bottom:.15em}
+b{font-weight:400;margin:0 .04em;line-height:1.25;width:1.25em;text-align:center;border-radius:.32em;border:.07em solid white;box-shadow:0 .09em #61368e66;color:#994124;background:#ffdd69;transform:rotate(-10deg)}
+b:nth-child(2){background:#ff80aa;color:#78113c;transform:translateY(-.09em)}
+b:last-child{background:#62e0db;color:#084f6b;transform:rotate(10deg)}
+.label{display:flex;align-items:center;justify-content:center;height:23%;font-size:6.65vmin;white-space:nowrap;background:linear-gradient(var(--light),var(--deep));text-shadow:0 .06em .09em #56165870;border-top:.6vmin solid white}
+@media(max-aspect-ratio:5/4){.letters{font-size:6.7vw}.label{font-size:6vw}}
+@media(orientation:portrait){
+ h1{font-size:9vw;margin-bottom:5vw}
+ nav{flex-direction:column;width:83%;height:77%}
+ a{width:100%;height:47%;border-radius:7vw}
+ .scene img{height:94%}
+ .scene .snowy{left:0;width:38%;height:90%}
+ .scene .book{width:28%;left:29%;height:65%}
+ .scene .princess{width:47%}
+ .scene .dj{left:36%;height:74%;width:23%}
+ .letters{top:42%;left:57%;width:40%;font-size:6.6vw}
+ .label{font-size:7.7vw;height:28%}
+}

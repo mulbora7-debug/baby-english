@@ -66,7 +66,8 @@ function localName() { return "재희"; }
           ${button("find",'<span class="blocks"><b>가</b><b>나</b></span>글자 찾기',"big mint")}
           ${button("closet",wordArt(24)+"공주 꾸미기","big purple")}
         </div>
-      </div>`, '<a href="index.html" class="pill english"><b>ABC</b> 영어</a>',
+      </div>`, `<a href="index.html" class="round" aria-label="놀이터 선택">${icon("home")}</a>
+        <a href="english.html" class="pill english" aria-label="영어 놀이터"><b>ABC</b> 영어</a>`,
       round("help","play","놀이 안내 듣기"));
   }
 
